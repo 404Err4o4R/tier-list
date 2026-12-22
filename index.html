@@ -26,10 +26,23 @@
 .draw-choices{flex:0 1 auto}
 .rank-progress .actions{gap:6px}
 @media(max-width:700px){.gear-btn{width:35px;height:35px;font-size:21px!important}.draw-body{justify-content:center;gap:10px}.draw-area{max-width:61%}.draw-choices{flex:0 1 auto}.rank-progress .actions .btn{padding:6px 9px}}
+
+/* Text-only covers and centered single-tile tray */
+.template-cover.text-cover{display:grid;place-items:center;background:#e5e9da;border:1px solid #cad3bf;border-radius:12px;color:#40513c;font-weight:750;font-size:clamp(24px,4vw,36px);letter-spacing:.12em}
+:root{--tile:82px;--tray-height:100px}
+.tier{min-height:calc(var(--tile) + 12px)}
+.zone{min-height:calc(var(--tile) + 10px);padding:5px;align-content:center}
+.tile{max-width:100%}.tile.wide{width:calc(var(--tile)*2 + 6px)}.tile.extra{width:calc(var(--tile)*3 + 12px)}
+.tile .tile-text{font-size:15px}
+.tray{padding:6px max(10px,calc((100% - 1072px)/2)) calc(6px + env(safe-area-inset-bottom))}
+.draw-body{justify-content:center;gap:0}
+.draw-area{background:transparent;min-width:calc(var(--tile) + 16px);min-height:calc(var(--tile) + 8px);padding:4px;max-width:90%}.draw-area.empty-draw{border:1px dashed #d2c7b7}
+.save-btn{color:#405a43;border-color:#9baa94}
+@media(max-width:700px){:root{--tile:clamp(44px,min(17vw,calc((100dvh - 206px)/8)),72px);--tray-height:90px}.tier{min-height:calc(var(--tile) + 8px)}.zone{min-height:calc(var(--tile) + 6px);padding:3px;gap:4px}.tile .tile-text{font-size:clamp(12px,3.5vw,15px)}.rank-header{gap:6px;padding:9px 8px 7px}.rank-header .brand{gap:5px}.rank-header .brand h1{font-size:18px}.rank-header .actions{gap:4px}.rank-header .actions .btn{padding:7px 8px}.draw-area{max-width:90%}.rank-main{padding-bottom:calc(var(--tray-height) + 10px)}}
 </style></head>
 <body>
 <header id="header" class="header"></header><main id="app" class="main"></main><nav id="bottomNav" class="bottom-nav" aria-label="主要導覽"></nav>
 <section id="tray" class="tray" hidden></section><div id="quick" class="quick" hidden></div><div id="toast" class="toast" role="status" hidden></div>
 <dialog id="modal" class="dialog"></dialog>
-<script src="topics.js?v=4"></script><script src="app.js?v=4.2"></script>
+<script src="topics.js?v=4"></script><script src="app.js?v=4.3"></script>
 </body></html>
