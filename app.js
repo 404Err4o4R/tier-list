@@ -4,7 +4,7 @@ const BASE_COLORS=['#ff7f7f','#ffbf7f','#ffdf7f','#ffff7f','#bfff7f','#7fff7f','
 const PALETTES={pastel:['#D3D8E5','#F2D3AC','#E8B9BE','#F5E4A8','#C7DEB6','#CAAFA0','#D6C2E8','#E6DDF1','#C5E0E0','#F1D1C4','#CFE1F1','#DCE8BD'],bright:['#F9AA92','#F6D96D','#93D6A0','#90C9ED','#CAA6EC'],mono:['#F3E8D7']};
 const FLAVOR={'芝麻':'#D3D8E5','花生':'#F2D3AC','紅豆':'#E8B9BE','奶黃':'#F5E4A8','抹茶':'#C7DEB6','巧克力':'#CAAFA0','紫薯':'#D6C2E8','芋頭':'#E6DDF1','流心奶黃':'#F8D98E','黑糖':'#DDB99D','豆沙':'#DBB2C0','原味小湯圓':'#E4E7D5','鹹湯圓':'#B9D8CF','起司':'#F4D994','草莓':'#F1B8C8','開心果':'#BBD8A8','榴槤':'#E7D69F','椰子':'#D1E6E9','阿華田':'#CDAA8D'};
 const CANTONESE={'起司':'芝士','草莓':'士多啤梨','巧克力':'朱古力','蛋撻':'蛋撻','春捲':'春卷','玉米':'粟米','大白菜':'大白菜','午餐肉':'午餐肉','魚丸':'魚蛋','蝦':'蝦','油豆腐':'豆卜','火鍋配料':'打邊爐配料','茶樓點心':'飲茶點心','貓的品種':'貓品種','狗的品種':'狗品種','大白菜':'大白菜','春捲':'春卷','原味小湯圓':'齋湯圓','鹹湯圓':'鹹湯圓','英國短毛貓':'英短','美國短毛貓':'美短','貴賓犬':'貴婦狗','博美犬':'松鼠狗','黃金獵犬':'金毛尋回犬','拉布拉多':'拉布拉多','蘇格蘭摺耳貓':'摺耳貓','柯基犬':'哥基','吉娃娃':'芝娃娃','邊境牧羊犬':'邊牧','法國鬥牛犬':'法鬥','臘腸犬':'臘腸狗'};
-const UI_YUE={'探索':'探索','建立':'整新表','我的':'我的','‹ 返回':'‹ 返去','分享':'分享','級別管理':'級別管理','點擊方塊可改名':'撳方塊可以改名','↻ 重置':'↻ 重設','設定':'設定','音量':'音量','語言':'語言','建立自己的排行榜':'整自己嘅排行榜','逐張揭曉方塊，與朋友分享你的 Tier List。':'逐塊揭曉，整好之後同朋友分享。','＋ 建立排行榜':'＋ 整新表','搜尋排行榜':'搵排行榜','探索排行榜':'探索排行榜','每次遊玩皆從空白排行榜開始。':'每次玩都由空白表開始。','沒有符合的排行榜':'搵唔到符合嘅排行榜','新增自訂方塊':'新增自訂方塊','自訂方塊':'自訂方塊','最多6字':'最多6個字','取消':'取消','新增':'新增','儲存':'儲存','開始':'開始','已排名':'已排好','個項目':'個項目','尚未建立排行榜。':'仲未整排行榜。','請輸入名稱及至少一個項目':'請輸入名稱同至少一個項目','確定重置排名？所有方塊會回到待排名區。':'確定重設排名？全部方塊會返去待排名區。','編輯項目':'修改項目','刪除項目':'刪除項目','方塊顏色':'方塊顏色','輸入項目名稱':'輸入項目名','圖片來源':'相片來源','編輯排行榜':'修改排行榜','我的排行榜':'我嘅排行榜','建立排行榜':'整排行榜','分享我的排名':'分享我嘅排名','保留全部排名位置，朋友可查看結果或另存空白模板。':'保留所有排名，朋友可以睇結果或者另存空白模板。','匯出完整圖片':'下載完整圖片','下載包含所有已排名方塊的 PNG。':'下載所有已排好方塊嘅 PNG。','分享空白模板':'分享空白模板','保留項目及級別，朋友從空白排名開始。':'保留項目同級別，朋友由空白表開始。','返回':'返去','複製連結':'複製連結','儲存空白模板':'儲存空白模板','拖曳或使用上下按鈕調整順序；刪除級別後其項目回到待排名區。':'拖曳或者用上下掣調次序；刪除級別之後，方塊會返去待排名區。'};
+const UI_YUE={'探索':'探索','建立':'整新表','我的':'我的','‹ 返回':'‹ 返去','分享':'分享','級別管理':'級別管理','點擊方塊可改名':'撳方塊可以改名','↻ 重置':'↻ 重設','設定':'設定','音量':'音量','語言':'語言','建立自己的排行榜':'整自己嘅排行榜','逐張揭曉方塊，與朋友分享你的 Tier List。':'逐塊揭曉，整好之後同朋友分享。','＋ 建立排行榜':'＋ 整新表','搜尋排行榜':'搵排行榜','探索排行榜':'探索排行榜','每次遊玩皆從空白排行榜開始。':'每次玩都由空白表開始。','沒有符合的排行榜':'搵唔到符合嘅排行榜','新增自訂方塊':'新增自訂方塊','自訂方塊':'自訂方塊','最多6字':'最多6個字','取消':'取消','新增':'新增','儲存':'儲存','開始':'開始','已排名':'已排好','個項目':'個項目','尚未建立排行榜。':'仲未整排行榜。','請輸入名稱及至少一個項目':'請輸入名稱同至少一個項目','確定重置排名？所有方塊會回到待排名區。':'確定重設排名？全部方塊會返去待排名區。','編輯項目':'修改項目','刪除項目':'刪除項目','方塊顏色':'方塊顏色','輸入項目名稱':'輸入項目名','圖片來源':'相片來源','編輯排行榜':'修改排行榜','我的排行榜':'我嘅排行榜','建立排行榜':'整排行榜','分享我的排名':'分享我嘅排名','保留全部排名位置，朋友可查看結果或另存空白模板。':'保留所有排名，朋友可以睇結果或者另存空白模板。','匯出完整圖片':'下載完整圖片','下載包含所有已排名方塊的 PNG。':'下載所有已排好方塊嘅 PNG。','分享網址':'分享網址','匯出圖片':'匯出圖片','複製網址或傳給朋友。':'複製網址或者傳畀朋友。','下載目前排版的 PNG。':'下載目前排版嘅 PNG。','分享空白模板':'分享空白模板','保留項目及級別，朋友從空白排名開始。':'保留項目同級別，朋友由空白表開始。','返回':'返去','複製連結':'複製連結','儲存空白模板':'儲存空白模板','拖曳或使用上下按鈕調整順序；刪除級別後其項目回到待排名區。':'拖曳或者用上下掣調次序；刪除級別之後，方塊會返去待排名區。'};
 function ui(v){if(data.language!=='yue'||typeof v!=='string')return v;return UI_YUE[v]||v.replace(/ 已排名$/,' 已排好')}
 function alias(v){return data.language==='yue'?(CANTONESE[v]||v):v}
 function itemLabel(i){return i.presetName===i.name?alias(i.name):i.name}
@@ -147,16 +147,106 @@ document.addEventListener('pointerdown',unlockAudio,{passive:true,capture:true})
 function encode(obj){let bytes=new TextEncoder().encode(JSON.stringify(obj)),bin='';for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function decode(s){let bin=atob(s.replace(/-/g,'+').replace(/_/g,'/'));let bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))}
 function sharePayload(b,withRank){return {v:1,type:withRank?'result':'template',templateId:b.templateId,title:b.title,category:b.category||'',description:b.description||'',palette:b.palette,levels:b.levels.map(l=>({name:l.name,color:l.color})),items:b.items.map(i=>({name:i.name,presetName:i.presetName,photoId:i.photoId,color:i.color,rank:withRank?b.levels.findIndex(l=>l.id===i.zone):-1}))}}
-function makeShareUrl(b,rank){let s=encode(sharePayload(b,rank));let url=location.origin+location.pathname+'?v=4.5#tier='+s;if(url.length>MAX_SHARE)throw new Error('連結過長');return url}
+function makeShareUrl(b,rank){let s=encode(sharePayload(b,rank));let url=location.origin+location.pathname+'?v=4.10#tier='+s;if(url.length>MAX_SHARE)throw new Error('連結過長');return url}
 function shareDialog(){let b=box;const option=(icon,title,desc,fn)=>btn(h('span',{class:'share-option-content'},h('span',{class:'share-option-icon','aria-hidden':'true'},icon),h('span',{class:'share-option-copy'},h('strong',{},title),h('small',{},desc))),fn,'share-option');
-let ui=h('div',{},option('↗','分享空白模板','保留項目及級別，朋友從空白排名開始。',()=>shareLink(b,false)),option('☷','分享我的排名','保留全部排名位置，朋友可查看結果或另存空白模板。',()=>shareLink(b,true)),option('▧','匯出完整圖片','下載包含所有已排名方塊的 PNG。',()=>{closeModal();exportPNG(b)}));modal('分享「'+b.title+'」',ui)}
-function shareLink(b,rank){let url;try{url=makeShareUrl(b,rank)}catch{toast('排行榜太大，分享連結過長。請縮短項目或匯出圖片。');return}const input=h('input',{type:'text',readonly:'readonly',value:url,'aria-label':'分享連結'});let content=h('div',{},caption(rank?'朋友可以查看你的排名，並另存空白模板。':'朋友將使用空白模板，不包含你的排名。'),field('分享連結',input),h('div',{class:'actions'},btn('複製連結',async()=>{try{await navigator.clipboard.writeText(url);toast('已複製連結')}catch{input.select();toast('請長按或選取連結複製')}},'btn primary'),navigator.share?btn('分享',async()=>{try{await navigator.share({title:'Tier Box · '+b.title,url})}catch{}}):null,btn('返回',shareDialog)));modal(rank?'分享排名結果':'分享空白模板',content)}
+let ui=h('div',{},option('↗','分享網址','複製網址或傳給朋友。',()=>shareLink(b,rankedCount(b)>0)),option('▧','匯出圖片','下載目前排版的 PNG。',()=>{closeModal();exportPNG(b)}));modal('分享「'+b.title+'」',ui)}
+function shareLink(b,rank){let url;try{url=makeShareUrl(b,rank)}catch{toast('排行榜太大，分享連結過長。請縮短項目或匯出圖片。');return}const input=h('input',{type:'text',readonly:'readonly',value:url,'aria-label':'分享連結'});let content=h('div',{},caption(rank?'朋友可以查看你的排名，並另存空白模板。':'朋友將使用空白模板，不包含你的排名。'),field('分享網址',input),h('div',{class:'actions'},btn('複製連結',async()=>{try{await navigator.clipboard.writeText(url);toast('已複製連結')}catch{input.select();toast('請長按或選取連結複製')}},'btn primary'),navigator.share?btn('分享',async()=>{try{await navigator.share({title:'Tier Box · '+b.title,url})}catch{}}):null,btn('返回',shareDialog)));modal('分享網址',content)}
 function validatePayload(raw){if(!raw||raw.v!==1||!['result','template'].includes(raw.type)||!Array.isArray(raw.levels)||raw.levels.length<1||raw.levels.length>12||!Array.isArray(raw.items)||raw.items.length>LIMIT)throw new Error('Invalid template');let title=clean(raw.title,40);if(!title)throw new Error('Invalid title');let levels=raw.levels.map((l,i)=>({id:uid(),name:clean(l.name,16)||'級別',color:validColor(l.color,BASE_COLORS[i%7])}));let b=makeBox(title,[],{templateId:PRESETS.some(t=>t.id===raw.templateId)?raw.templateId:null,levels,category:clean(raw.category,24),description:clean(raw.description,120),palette:Object.hasOwn(PALETTES,raw.palette)?raw.palette:'pastel'});b.items=raw.items.map((i,k)=>{let name=clean(i.name,60);if(!name)throw new Error('Invalid item');return{id:uid(),name,presetName:i.presetName===name?name:undefined,photoId:Object.hasOwn(PHOTO_ASSETS,i.photoId)?i.photoId:undefined,color:validColor(i.color,itemColor(name,k,b.palette)),zone:raw.type==='result'&&Number.isInteger(i.rank)&&levels[i.rank]?levels[i.rank].id:'pool'}});return b}
 function previewShared(){let hash=location.hash;if(!hash.startsWith('#tier='))return;try{if(hash.length>MAX_SHARE)throw new Error('Link too long');let raw=decode(hash.slice(6)),b=validatePayload(raw);let list=h('div',{class:'board',style:{marginTop:'10px'}});for(let l of b.levels){list.append(h('div',{class:'tier'},h('div',{class:'tier-label',style:{background:l.color,display:'grid',placeItems:'center'}},l.name),h('div',{class:'zone'},b.items.filter(i=>i.zone===l.id).map(i=>tileVisual(i)))))}let pending=b.items.filter(i=>i.zone==='pool');let p=h('div',{class:'tray-list'},pending.map(i=>tileVisual(i)));modal(raw.type==='result'?'朋友的排名：'+b.title:'排行榜模板：'+b.title,h('div',{},caption(b.items.length+' 個項目 · '+b.levels.length+' 個級別。每次開始都會從空白排名開始。'),list,p,h('div',{class:'actions'},btn('取消',()=>{closeModal();history.replaceState(null,'',location.pathname+location.search)}),btn('儲存空白模板',()=>{let identical=data.boxes.find(x=>emptySignature(x)===emptySignature(b));if(!identical&&!storeTemplate(b))return;history.replaceState(null,'',location.pathname+location.search);closeModal();openBox(identical||b)},'btn primary'))))}catch{toast('此分享連結無法讀取或資料過長');history.replaceState(null,'',location.pathname+location.search)}}
-function wrap(c,str,max){let lines=[],line='';for(let ch of Array.from(str)){if(line&&c.measureText(line+ch).width>max){lines.push(line);line=ch}else line+=ch}if(line||!lines.length)lines.push(line);return lines}
-async function exportPNG(b){try{let images=new Map();await Promise.all([...new Set(b.items.filter(i=>i.zone!=='pool'&&photoFor(i)).map(i=>i.photoId))].map(id=>new Promise(resolve=>{let img=new Image();img.crossOrigin='anonymous';let timer=setTimeout(resolve,7000);img.onload=()=>{clearTimeout(timer);images.set(id,img);resolve()};img.onerror=()=>{clearTimeout(timer);resolve()};img.src=PHOTO_ASSETS[id].src})));const cv=document.createElement('canvas'),W=1280,left=105,cols=8,pad=10,gap=10,cardW=Math.floor((W-40-left-pad*2-gap*(cols-1))/cols);let c=cv.getContext('2d');c.font='bold 22px sans-serif';
-let rows=b.levels.map(l=>{let groups=[],group=[],used=0;for(let item of b.items.filter(x=>x.zone===l.id)){let span=photoFor(item)?1:tileWidth(itemLabel(item)),width=span*cardW+(span-1)*gap,lines=balancedTileLines(itemLabel(item))||wrap(c,itemLabel(item),width-18);if(used+span>cols){groups.push(group);group=[];used=0}group.push({item,width,lines,col:used,h:images.has(item.photoId)?cardW:Math.max(cardW,lines.length*29+20)});used+=span}if(group.length)groups.push(group);const packed=groups.map(g=>({items:g,h:Math.max(...g.map(i=>i.h))}));return{level:l,groups:packed,h:Math.max(110,Math.ceil(l.name.length/4)*28+24,packed.reduce((sum,g)=>sum+g.h+gap,0)+pad)}});
-cv.width=W;cv.height=180+rows.reduce((a,b)=>a+b.h,0);if(cv.height>16000){toast('圖片過高，請減少項目數量');return}c=cv.getContext('2d');c.fillStyle='#fff8ef';c.fillRect(0,0,W,cv.height);c.fillStyle='#352b26';c.font='bold 42px sans-serif';c.fillText('Tier Box',24,57);c.font='bold 28px sans-serif';c.fillText(boxLabel(b),24,98,W-48);let y=130;
-for(let row of rows){let l=row.level;c.fillStyle='#191919';c.fillRect(20,y,W-40,row.h);c.fillStyle=l.color;c.fillRect(20,y,left,row.h);c.strokeStyle='#080808';c.strokeRect(20,y,W-40,row.h);c.fillStyle='#252420';c.textAlign='center';c.font='bold 24px sans-serif';let lines=wrap(c,l.name,left-12);lines.forEach((line,z)=>c.fillText(line,20+left/2,y+row.h/2-(lines.length-1)*14+z*28+8,left-10));let yy=y+pad;for(let g of row.groups){for(let i of g.items){let x=20+left+pad+i.col*(cardW+gap);c.fillStyle=i.item.color;c.beginPath();if(c.roundRect)c.roundRect(x,yy,i.width,i.h,12);else c.rect(x,yy,i.width,i.h);c.fill();let img=images.get(i.item.photoId);if(img){let ih=i.width,ratio=Math.max(i.width/img.width,ih/img.height),sw=i.width/ratio,sh=ih/ratio;c.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,yy,i.width,ih)}else{c.fillStyle='#382d25';c.font='bold 22px sans-serif';i.lines.forEach((line,z)=>c.fillText(line,x+i.width/2,yy+i.h/2-(i.lines.length-1)*14.5+z*29+8,i.width-14))}}yy+=g.h+gap}y+=row.h}
-c.textAlign='left';c.fillStyle='#826f60';c.font='18px sans-serif';c.fillText('已排名 '+b.items.filter(i=>i.zone!=='pool').length+' / '+b.items.length+' 項',24,y+30);cv.toBlob(blob=>{if(!blob){toast('無法匯出圖片');return}let a=h('a',{href:URL.createObjectURL(blob),download:'Tier Box - '+b.title+'.png'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);sfx('drop');toast('圖片已製作')},'image/png')}catch{toast('圖片匯出失敗，請重試')}}
+// Responsive export: measure a duplicate using exactly the same responsive board CSS.
+function createExportBoard(b){
+  let stage=h('div',{class:'rank-main export-stage','aria-hidden':'true',style:{position:'fixed',left:'-10000px',top:'0',width:document.documentElement.clientWidth+'px',visibility:'hidden',pointerEvents:'none',margin:'0',paddingBottom:'0'}});
+  let board=h('div',{class:'board'}),panel=h('section',{class:'rank-panel'},board);
+  for(let l of b.levels){let label=h('button',{class:'tier-label',type:'button',style:{background:l.color}},l.name);
+    let zone=h('div',{class:'zone'},b.items.filter(item=>item.zone===l.id).map(item=>tileVisual(item)));
+    board.append(h('div',{class:'tier'},label,zone));
+  }
+  stage.append(panel);document.body.append(stage);return {stage,board};
+}
+function exportBounds(el,origin){let r=el.getBoundingClientRect();return {x:r.left-origin.left,y:r.top-origin.top,w:r.width,h:r.height}}
+function canvasFont(style){return style.fontWeight+' '+style.fontSize+' '+style.fontFamily}
+function drawBox(c,r,fill,border=null,radius=0,lineWidth=1){
+  c.beginPath();
+  if(radius>0&&c.roundRect)c.roundRect(r.x,r.y,r.w,r.h,Math.min(radius,r.w/2,r.h/2));else c.rect(r.x,r.y,r.w,r.h);
+  c.fillStyle=fill;c.fill();
+  if(border&&lineWidth>0){c.strokeStyle=border;c.lineWidth=lineWidth;c.stroke()}
+}
+// Read the browser's actual line breaks and font metrics instead of inventing a desktop grid.
+function paintDOMText(c,el,origin){
+  let style=getComputedStyle(el),rect=exportBounds(el,origin),lines=[];
+  let walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),node;
+  while((node=walker.nextNode())){
+    let offset=0;
+    for(let ch of textUnits(node.textContent)){
+      let next=offset+ch.length;
+      if(!/^[\r\n]+$/.test(ch)){
+        let range=document.createRange();range.setStart(node,offset);range.setEnd(node,next);
+        let r=range.getBoundingClientRect();
+        if(r.width>0&&r.height>0){
+          let line=lines.find(l=>Math.abs(l.y-(r.top-origin.top))<1);
+          if(!line){line={text:'',y:r.top-origin.top,h:r.height,x:r.left-origin.left,right:r.right-origin.left};lines.push(line)}
+          line.text+=ch;line.x=Math.min(line.x,r.left-origin.left);line.right=Math.max(line.right,r.right-origin.left);
+        }
+      }
+      offset=next;
+    }
+  }
+  c.save();c.beginPath();c.rect(rect.x,rect.y,rect.w,rect.h);c.clip();
+  c.font=canvasFont(style);c.fillStyle=style.color;c.textAlign='center';c.textBaseline='middle';
+  for(let line of lines)c.fillText(line.text,(line.x+line.right)/2,line.y+line.h/2);
+  c.restore();
+}
+function exportResolution(width,height,mobile){
+  const scale=Math.min(mobile?3:2,8192/Math.max(width,height),Math.sqrt(15000000/(width*height)));
+  return {scale,width:Math.max(1,Math.floor(width*scale)),height:Math.max(1,Math.floor(height*scale))};
+}
+async function exportPNG(b){
+  let stage=null;
+  try{
+    const built=createExportBoard(b);stage=built.stage;let board=built.board;
+    if(document.fonts?.ready)await document.fonts.ready;
+    await Promise.all([...board.querySelectorAll('img')].map(img=>new Promise(resolve=>{
+      if(img.complete){resolve();return}
+      let timer=setTimeout(resolve,4000);
+      let done=()=>{clearTimeout(timer);resolve()};
+      img.addEventListener('load',done,{once:true});img.addEventListener('error',done,{once:true});
+    })));
+    const rect=board.getBoundingClientRect(),mobile=matchMedia('(max-width:700px)').matches;
+    if(!rect.width||!rect.height)throw Error('Empty board');
+    const margin=mobile?12:20,header=mobile?66:88,footer=mobile?34:42;
+    const width=Math.ceil(rect.width+2*margin),height=Math.ceil(rect.height+header+footer);
+    const size=exportResolution(width,height,mobile),cv=document.createElement('canvas');
+    cv.width=size.width;cv.height=size.height;
+    let c=cv.getContext('2d');if(!c)throw Error('Canvas unavailable');
+    c.scale(cv.width/width,cv.height/height);c.fillStyle=getComputedStyle(document.body).backgroundColor;c.fillRect(0,0,width,height);
+    const family=getComputedStyle(document.body).fontFamily,ink=getComputedStyle(document.body).color;
+    c.fillStyle=ink;c.textAlign='left';c.textBaseline='middle';c.font='700 '+(mobile?23:30)+'px '+family;c.fillText('Tier Box',margin,mobile?20:25,width-2*margin);
+    c.font='650 '+(mobile?17:21)+'px '+family;c.fillText(boxLabel(b),margin,mobile?46:57,width-2*margin);
+    c.save();c.translate(margin,header);
+    drawBox(c,{x:0,y:0,w:rect.width,h:rect.height},getComputedStyle(board).backgroundColor);
+    for(let row of board.querySelectorAll('.tier')){
+      const label=row.querySelector('.tier-label'),lr=exportBounds(label,rect),ls=getComputedStyle(label);
+      drawBox(c,lr,ls.backgroundColor);
+      paintDOMText(c,label,rect);
+      let rr=exportBounds(row,rect);c.fillStyle='#080808';c.fillRect(rr.x,rr.y+rr.h-1,rr.w,1);c.fillRect(lr.x+lr.w-1,lr.y,1,lr.h);
+      for(let tile of row.querySelectorAll('.tile')){
+        let tr=exportBounds(tile,rect),ts=getComputedStyle(tile),img=tile.querySelector('img');
+        if(img&&img.complete&&img.naturalWidth&&img.naturalHeight){
+          let scale=Math.max(tr.w/img.naturalWidth,tr.h/img.naturalHeight),sw=tr.w/scale,sh=tr.h/scale;
+          c.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,tr.x,tr.y,tr.w,tr.h);
+        }else{
+          let fill=ts.backgroundColor==='rgba(0, 0, 0, 0)'?(tile.style.getPropertyValue('--tile-color')||'#D3D8E5'):ts.backgroundColor;
+          drawBox(c,tr,fill,ts.borderTopColor,parseFloat(ts.borderTopLeftRadius),parseFloat(ts.borderTopWidth));
+          let label=tile.querySelector('.tile-text');if(label)paintDOMText(c,label,rect);
+          else if(img){c.fillStyle='#342e2b';c.font='650 12px '+family;c.textAlign='center';c.textBaseline='middle';c.fillText(img.alt,tr.x+tr.w/2,tr.y+tr.h/2,tr.w-6)}
+        }
+      }
+    }
+    c.strokeStyle='#080808';c.lineWidth=1;c.strokeRect(.5,.5,rect.width-1,rect.height-1);c.restore();
+    c.textAlign='left';c.textBaseline='middle';c.fillStyle='#75695f';c.font=(mobile?13:15)+'px '+family;
+    c.fillText(rankedCount(b)+' / '+b.items.length+' '+ui('已排名'),margin,header+rect.height+footer/2,width-2*margin);
+    const blob=await new Promise(resolve=>cv.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG unavailable');
+    let url=URL.createObjectURL(blob),link=h('a',{href:url,download:'Tier Box - '+b.title+'.png'});document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);sfx('drop');toast('圖片已製作');
+  }catch(e){toast('圖片匯出失敗，請重試')}finally{stage?.remove()}
+}
 document.documentElement.lang=data.language==='yue'?'yue-Hant':'zh-Hant';render();previewShared();window.addEventListener('hashchange',previewShared);
