@@ -7,7 +7,7 @@ const V411_PALETTES={pastel:['#D9D8F0','#F4D1B9','#EEC0CF','#F5DEA3','#D7C3EA','
 const FLAVOR={'芝麻':'#D3D8E5','花生':'#F2D3AC','紅豆':'#E8B9BE','奶黃':'#F5E4A8','抹茶':'#C7DEB6','巧克力':'#CAAFA0','紫薯':'#D6C2E8','芋頭':'#E6DDF1','流心奶黃':'#F8D98E','黑糖':'#DDB99D','豆沙':'#DBB2C0','原味小湯圓':'#E4E7D5','鹹湯圓':'#B9D8CF','起司':'#F4D994','草莓':'#F1B8C8','開心果':'#BBD8A8','榴槤':'#E7D69F','椰子':'#D1E6E9','阿華田':'#CDAA8D','杜拜巧克力':'#C5A07D'};
 const V411_FLAVOR={'芝麻':'#D3D8E5','花生':'#F2D3AC','紅豆':'#E8B9BE','奶黃':'#F5E4A8','抹茶':'#D7C3EA','巧克力':'#CAAFA0','紫薯':'#D6C2E8','芋頭':'#E6DDF1','流心奶黃':'#F8D98E','黑糖':'#DDB99D','豆沙':'#DBB2C0','原味小湯圓':'#F1ECF3','鹹湯圓':'#BED5ED','起司':'#F4D994','草莓':'#F1B8C8','開心果':'#D6C5E9','榴槤':'#E7D69F','椰子':'#D7E3F4','阿華田':'#CDAA8D'};
 const CANTONESE={'起司':'芝士','草莓':'士多啤梨','巧克力':'朱古力','杜拜巧克力':'杜拜朱古力','蛋撻':'蛋撻','春捲':'春卷','玉米':'粟米','大白菜':'大白菜','午餐肉':'午餐肉','魚丸':'魚蛋','蝦':'蝦','油豆腐':'豆卜','火鍋配料':'打邊爐配料','茶樓點心':'飲茶點心','貓的品種':'貓品種','狗的品種':'狗品種','大白菜':'大白菜','春捲':'春卷','原味小湯圓':'齋湯圓','鹹湯圓':'鹹湯圓','英國短毛貓':'英短','美國短毛貓':'美短','貴賓犬':'貴婦狗','博美犬':'松鼠狗','黃金獵犬':'金毛尋回犬','拉布拉多':'拉布拉多','蘇格蘭摺耳貓':'摺耳貓','柯基犬':'哥基','吉娃娃':'芝娃娃','邊境牧羊犬':'邊牧','法國鬥牛犬':'法鬥','臘腸犬':'臘腸狗'};
-const UI_YUE={'探索':'探索','建立':'整新表','我的':'我的','‹ 返回':'‹ 返去','分享':'分享','級別管理':'級別管理','點擊方塊可改名':'撳方塊可以改名','↻ 重置':'↻ 重設','設定':'設定','音量':'音量','語言':'語言','建立自己的排行榜':'整自己嘅排行榜','逐張揭曉方塊，與朋友分享你的 Tier List。':'逐塊揭曉，整好之後同朋友分享。','＋ 建立排行榜':'＋ 整新表','搜尋排行榜':'搵排行榜','探索排行榜':'探索排行榜','每次遊玩皆從空白排行榜開始。':'每次玩都由空白表開始。','沒有符合的排行榜':'搵唔到符合嘅排行榜','新增自訂方塊':'新增自訂方塊','自訂方塊':'自訂方塊','最多6字':'最多6個字','取消':'取消','新增':'新增','儲存':'儲存','開始':'開始','已排名':'已排好','個項目':'個項目','尚未建立排行榜。':'仲未整排行榜。','請輸入名稱及至少一個項目':'請輸入名稱同至少一個項目','確定重置排名？所有方塊會回到待排名區。':'確定重設排名？全部方塊會返去待排名區。','編輯項目':'修改項目','刪除項目':'刪除項目','方塊顏色':'方塊顏色','輸入項目名稱':'輸入項目名','圖片來源':'相片來源','編輯排行榜':'修改排行榜','我的排行榜':'我嘅排行榜','建立排行榜':'整排行榜','分享我的排名':'分享我嘅排名','保留全部排名位置，朋友可查看結果或另存空白模板。':'保留所有排名，朋友可以睇結果或者另存空白模板。','匯出完整圖片':'下載完整圖片','下載包含所有已排名方塊的 PNG。':'下載所有已排好方塊嘅 PNG。','分享網址':'分享網址','匯出圖片':'匯出圖片','複製網址或傳給朋友。':'複製網址或者傳畀朋友。','下載目前排版的 PNG。':'下載目前排版嘅 PNG。','分享空白模板':'分享空白模板','保留項目及級別，朋友從空白排名開始。':'保留項目同級別，朋友由空白表開始。','返回':'返去','複製連結':'複製連結','儲存空白模板':'儲存空白模板','拖曳或使用上下按鈕調整順序；刪除級別後其項目回到待排名區。':'拖曳或者用上下掣調次序；刪除級別之後，方塊會返去待排名區。'};
+const UI_YUE={'探索':'探索','建立':'整新表','我的':'我的','‹ 返回':'‹ 返回','分享':'分享','級別管理':'級別管理','點擊方塊可改名':'撳方塊可以改名','↻ 重置':'↻ 重設','設定':'設定','音量':'音量','語言':'語言','建立自己的排行榜':'整自己嘅排行榜','逐張揭曉方塊，與朋友分享你的 Tier List。':'逐塊揭曉，整好之後同朋友分享。','＋ 建立排行榜':'＋ 整新表','搜尋排行榜':'搵排行榜','探索排行榜':'探索排行榜','每次遊玩皆從空白排行榜開始。':'每次玩都由空白表開始。','沒有符合的排行榜':'搵唔到符合嘅排行榜','新增自訂方塊':'新增自訂方塊','自訂方塊':'自訂方塊','最多6字':'最多6個字','取消':'取消','新增':'新增','儲存':'儲存','開始':'開始','已排名':'已排好','個項目':'個項目','尚未建立排行榜。':'仲未整排行榜。','請輸入名稱及至少一個項目':'請輸入名稱同至少一個項目','確定重置排名？所有方塊會回到待排名區。':'確定重設排名？全部方塊會返去待排名區。','編輯項目':'修改項目','刪除項目':'刪除項目','方塊顏色':'方塊顏色','輸入項目名稱':'輸入項目名','圖片來源':'相片來源','編輯排行榜':'修改排行榜','我的排行榜':'我嘅排行榜','建立排行榜':'整排行榜','分享我的排名':'分享我嘅排名','保留全部排名位置，朋友可查看結果或另存空白模板。':'保留所有排名，朋友可以睇結果或者另存空白模板。','匯出完整圖片':'下載完整圖片','下載包含所有已排名方塊的 PNG。':'下載所有已排好方塊嘅 PNG。','分享網址':'分享網址','匯出圖片':'匯出圖片','複製網址或傳給朋友。':'複製網址或者傳畀朋友。','下載目前排版的 PNG。':'下載目前排版嘅 PNG。','分享空白模板':'分享空白模板','保留項目及級別，朋友從空白排名開始。':'保留項目同級別，朋友由空白表開始。','返回':'返回','複製連結':'複製連結','儲存空白模板':'儲存空白模板','拖曳或使用上下按鈕調整順序；刪除級別後其項目回到待排名區。':'拖曳或者用上下掣調次序；刪除級別之後，方塊會返去待排名區。'};
 function ui(v){if(data.language!=='yue'||typeof v!=='string')return v;return UI_YUE[v]||v.replace(/ 已排名$/,' 已排好')}
 function alias(v){return data.language==='yue'?(CANTONESE[v]||v):v}
 function itemLabel(i){return i.presetName===i.name?alias(i.name):i.name}
@@ -94,7 +94,7 @@ for(const b of data.boxes){
     for(const item of b.items)item.color=after[before.findIndex(c=>c.toLowerCase()===item.color.toLowerCase())];
   }
 }
-data.language=data.language==='yue'?'yue':'zh-Hant';for(let b of data.boxes){if(b.templateId==='cats'&&b.title==='貓的品種')b.title='貓';if(b.templateId==='dogs'&&b.title==='狗的品種')b.title='狗';if(b.templateId==='tangyuan'){for(let i of b.items){i.name=({'芝士':'起司','士多啤梨':'草莓','朱古力':'巧克力'})[i.name]||i.name;if(PRESETS[0].items.includes(i.name))i.presetName=i.name}upgradeTangyuanPreset(b)}}data.volume=Math.max(0,Math.min(100,Number(data.volume)||0));if(data.sound===false)data.volume=0;data.sound=true;data.soundStyle='wood';
+data.language=data.language==='yue'?'yue':'zh-Hant';for(let b of data.boxes){if(b.templateId==='cats'&&b.title==='貓的品種')b.title='貓';if(b.templateId==='dogs'&&b.title==='狗的品種')b.title='狗';if(b.templateId==='tangyuan'){for(let i of b.items){i.name=({'芝士':'起司','士多啤梨':'草莓','朱古力':'巧克力'})[i.name]||i.name;if(PRESETS[0].items.includes(i.name))i.presetName=i.name}upgradeTangyuanPreset(b)}}data.volume=Math.max(0,Math.min(100,data.volume==null||!Number.isFinite(Number(data.volume))?70:Number(data.volume)));if(data.sound===false)data.volume=0;data.sound=true;data.soundStyle='wood';
 let page='explore',box=null,selected=null,undo=[],toastTimer=null,createDraft=null,search='',drag=null,touch=null,frame=0,lastTap=null,ac=null,master=null;const expandedGroups=new Set();let previousReveal=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch{toast('儲存空間不足，請匯出或分享結果');return false}}
 save();
@@ -111,9 +111,15 @@ function snapshot(){if(box){undo.push(clone(box));if(undo.length>40)undo.shift()
 function nav(where){if(/^#(?:play|game|tier)=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);if(where==='create')createDraft={title:'',description:'',category:'',items:'',palette:'pastel',mode:'tier',levels:baseLevels(),random:false,editing:null};page=where;selected=null;lastTap=null;render();window.scrollTo(0,0)}
 function openBox(b){box=blankBox(b);page='rank';selected=null;undo=[];lastTap=null;previousReveal=null;render();window.scrollTo(0,0)}
 function navButtons(bottom=false){let entries=[['explore','探索','⌂'],['create','建立','＋'],['mine','我的','▣']];return entries.map(([id,name,icon])=>btn(bottom?h('span',{class:'nav-content'},h('span',{class:'nav-symbol','aria-hidden':'true'},icon),h('span',{class:'nav-label'},name)):name,()=>nav(id),page===id?'active':'',{'aria-current':page===id?'page':null}))}
-function icon(kind){let paths=kind==='lang'?'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>':'<path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>';let e=h('span',{class:'ui-icon','aria-hidden':'true'});e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>';return e}
+function icon(kind){let paths=kind==='lang'?'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>':'<path d="M4 9v6h4l5 4V5L8 9H4Z"/>'+(kind==='muted'?'<path d="m16 9 5 6m0-6-5 6"/>':'<path d="M16 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>');let e=h('span',{class:'ui-icon','aria-hidden':'true'});e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>';return e}
 function languageDialog(){modal('語言',h('div',{class:'language-options'},...([['zh-Hant','繁體中文'],['yue','廣東話']].map(([id,label])=>btn(label+(data.language===id?' ✓':''),()=>{data.language=id;document.documentElement.lang=id==='yue'?'yue-Hant':'zh-Hant';save();closeModal();render()},'btn'+(data.language===id?' primary':''))))))}
-function iconActions(){return [btn(icon('lang'),languageDialog,'btn gear-btn',{'aria-label':'語言',title:'語言'}),btn(icon('sound'),soundDialog,'btn gear-btn',{'aria-label':'音量',title:'音量'})]}
+function currentLanguageLabel(){return data.language==='yue'?'廣東話':'繁體中文'}
+function soundControlLabel(){return data.volume===0?'音量（已靜音）':'音量 '+data.volume+'%'}
+function syncSoundButton(){const node=$('#soundControl');if(!node)return;node.replaceChildren(icon(data.volume===0?'muted':'sound'));node.setAttribute('aria-label',soundControlLabel());node.title=soundControlLabel();node.classList.toggle('is-muted',data.volume===0)}
+function iconActions(){return [
+  btn(h('span',{class:'language-button-content'},icon('lang'),h('span',{},currentLanguageLabel()),h('span',{class:'language-chevron','aria-hidden':'true'},'⌄')),languageDialog,'btn language-btn',{'aria-label':'切換語言，目前：'+currentLanguageLabel(),title:'切換語言'}),
+  btn(icon(data.volume===0?'muted':'sound'),soundDialog,'btn gear-btn sound-btn'+(data.volume===0?' is-muted':''),{id:'soundControl','aria-label':soundControlLabel(),title:soundControlLabel()})
+]}
 function header(){const head=$('#header');head.replaceChildren();head.className=page==='rank'?'header rank-header':'header';if(page==='rank'){head.append(h('div',{class:'brand'},btn('‹ 返回',()=>nav(data.boxes.some(b=>b.id===box.id)?'mine':'explore'),'btn'),h('h1',{},'Tier Box')),h('div',{class:'actions'},...iconActions()))}else{head.append(brand(),h('nav',{class:'nav','aria-label':'主要導覽'},navButtons()),h('div',{class:'actions'},...iconActions()))}const bottom=$('#bottomNav');bottom.hidden=page==='rank';bottom.replaceChildren(...navButtons(true))}
 function render(){header();let app=$('#app');let oldLeft=$('#trayList')?.scrollLeft||0;app.replaceChildren();app.className=page==='rank'?'rank-main':'main';$('#tray').hidden=page!=='rank';$('#quick').hidden=true;
 if(page==='explore')renderExplore(app);else if(page==='mine')renderMine(app);else if(page==='create')renderCreate(app);else if(box)renderRank(app,oldLeft)}
@@ -211,16 +217,70 @@ function levelDialog(){let levels=clone(box.levels);modal('級別管理',h('div'
 function rankSettings(){soundDialog()}
 function photoDialog(b){let photos=[...new Set(b.items.map(i=>i.photoId).filter(id=>id&&Object.hasOwn(PHOTO_ASSETS,id)))];modal('圖片來源',h('div',{class:'photo-sources'},caption('所有預設照片均由 Wikimedia Commons 提供，標示為 CC0／公有領域。'),...photos.map(id=>{let a=PHOTO_ASSETS[id];return h('a',{href:a.source,target:'_blank',rel:'noopener noreferrer'},alias(a.name)+' · '+a.license)})))}
 
-function soundDialog(){let out=h('output',{class:'volume-value'},data.volume+'%');let volume=h('input',{class:'settings-volume volume-slider',type:'range',min:0,max:100,step:1,value:data.volume,'aria-label':'音量',oninput:e=>{data.volume=Number(e.target.value);out.textContent=data.volume+'%';volume.style.setProperty('--volume',data.volume+'%');if(master)master.gain.value=(data.volume/100)*2.15;save()},onchange:()=>sfx('pickup')});volume.style.setProperty('--volume',data.volume+'%');let m=modal('設定',h('div',{class:'volume-panel'},h('div',{class:'volume-head'},h('strong',{},'音量'),out),volume,h('div',{class:'volume-ends','aria-hidden':'true'},h('span',{},'0'),h('span',{},'100'))));m.classList.add('volume-dialog');m.addEventListener('close',()=>m.classList.remove('volume-dialog'),{once:true})}
-
-function unlockAudio(){if(!data.sound||!data.volume)return false;try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;ac=new C();master=ac.createGain();let limiter=ac.createDynamicsCompressor();limiter.threshold.value=-8;limiter.knee.value=12;limiter.ratio.value=8;limiter.attack.value=.002;limiter.release.value=.12;master.connect(limiter);limiter.connect(ac.destination)}master.gain.value=(data.volume/100)*2.15;if(ac.state!=='running')ac.resume().catch(()=>{});return true}catch{return false}}
+function soundDialog(){
+  let out=h('output',{class:'volume-value'},data.volume+'%');
+  let test=btn('試聽音效',()=>{if(!data.volume){toast('音量目前為 0%，請先調高');return}sfx('pickup');const ctx=ac;setTimeout(()=>{if(data.volume&&ctx?.state!=='running')toast('音效尚未啟動，請再試一次或檢查裝置音量')},650)},'btn audio-test');
+  let volume=h('input',{class:'settings-volume volume-slider',type:'range',min:0,max:100,step:1,value:data.volume,'aria-label':'音量',oninput:e=>{
+    data.volume=Number(e.target.value);out.textContent=data.volume+'%';volume.style.setProperty('--volume',data.volume+'%');
+    if(master)master.gain.value=(data.volume/100)*2.15;
+    if(!data.volume)audioPending=null;else unlockAudio(e);
+    syncSoundButton();save();
+  },onchange:()=>sfx('pickup')});
+  volume.style.setProperty('--volume',data.volume+'%');
+  let m=modal('設定',h('div',{class:'volume-panel'},h('div',{class:'volume-head'},h('strong',{},'音量'),out),volume,h('div',{class:'volume-ends','aria-hidden':'true'},h('span',{},'0'),h('span',{},'100')),test));
+  m.classList.add('volume-dialog');m.addEventListener('close',()=>m.classList.remove('volume-dialog'),{once:true})
+}
+let audioPending=null,lastResumeAttempt=-Infinity;
+function flushAudio(ctx){
+  if(ctx!==ac||ctx.state!=='running')return;
+  const pending=audioPending;audioPending=null;
+  if(pending&&pending.ctx===ctx&&performance.now()-pending.time<=500&&data.sound&&data.volume)playSound(pending.kind);
+}
+function unlockAudio(event){
+  if(!data.sound||!data.volume)return false;
+  try{
+    if(!ac||ac.state==='closed'){
+      const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
+      const ctx=new C(),gain=ctx.createGain(),limiter=ctx.createDynamicsCompressor();
+      limiter.threshold.value=-8;limiter.knee.value=12;limiter.ratio.value=8;limiter.attack.value=.002;limiter.release.value=.12;
+      gain.connect(limiter);limiter.connect(ctx.destination);
+      ac=ctx;master=gain;noiseBuffer=null;audioPending=null;lastResumeAttempt=-Infinity;
+      ctx.addEventListener('statechange',()=>flushAudio(ctx));
+    }
+    master.gain.value=(data.volume/100)*2.15;
+    if(ac.state==='running'){flushAudio(ac);return true}
+    // Gestures retry even if an earlier resume() never settled (e.g. mobile Safari).
+    const trusted=event?.isTrusted===true;
+    const now=performance.now();
+    if(trusted||now-lastResumeAttempt>=150){
+      lastResumeAttempt=now;const ctx=ac;
+      ctx.resume().then(()=>flushAudio(ctx)).catch(()=>{});
+    }
+    return true;
+  }catch{return false}
+}
 function voice(type,from,to,duration,amp,offset=0){let o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+offset;o.type=type;o.frequency.setValueAtTime(from,n);o.frequency.exponentialRampToValueAtTime(to,n+duration*.8);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(amp,n+.008);g.gain.exponentialRampToValueAtTime(.0001,n+duration);o.connect(g);g.connect(master);o.start(n);o.stop(n+duration+.015);o.onended=()=>{o.disconnect();g.disconnect()}}
 let noiseBuffer=null;
 function noiseTap(freq,duration,amp,q=1,offset=0){if(!noiseBuffer){noiseBuffer=ac.createBuffer(1,Math.ceil(ac.sampleRate*.3),ac.sampleRate);let samples=noiseBuffer.getChannelData(0);for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1}let n=ac.currentTime+offset,b=ac.createBufferSource(),filter=ac.createBiquadFilter(),g=ac.createGain();b.buffer=noiseBuffer;filter.type='bandpass';filter.frequency.value=freq;filter.Q.value=q;g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(amp,n+.003);g.gain.exponentialRampToValueAtTime(.0001,n+duration);b.connect(filter);filter.connect(g);g.connect(master);b.start(n);b.stop(n+duration+.005);b.onended=()=>{b.disconnect();filter.disconnect();g.disconnect()}}
 let lastHover=-Infinity;
-function sfx(kind='drop'){if(!unlockAudio())return;if(kind==='hover'){let now=performance.now();if(now-lastHover<65)return;lastHover=now}const play=()=>{if(ac.state!=='running'||!data.volume)return;try{if(kind==='hover'){noiseTap(3000,.017,.13,1.6);voice('sine',1450,1450,.018,.045);return}let k=kind==='pickup'?0:kind==='drop'?1:2;let f=[510,345,430][k];noiseTap([1400,1100,1250][k],[.065,.10,.07][k],.65,1.2);voice('sine',f,f,[.058,.092,.070][k],.32);voice('sine',f*1.74,f*1.74,.045,.12)}catch{}};if(ac.state==='running')play();else ac.resume().then(play).catch(()=>{})}
-
-document.addEventListener('pointerdown',unlockAudio,{passive:true,capture:true});document.addEventListener('touchend',unlockAudio,{passive:true,capture:true});
+function playSound(kind){
+  if(!ac||ac.state!=='running'||!data.sound||!data.volume)return;
+  try{
+    if(kind==='hover'){noiseTap(3000,.017,.13,1.6);voice('sine',1450,1450,.018,.045);return}
+    let k=kind==='pickup'?0:kind==='drop'?1:2;let f=[510,345,430][k];noiseTap([1400,1100,1250][k],[.065,.10,.07][k],.65,1.2);voice('sine',f,f,[.058,.092,.070][k],.32);voice('sine',f*1.74,f*1.74,.045,.12)
+  }catch{}
+}
+function sfx(kind='drop'){
+  if(!unlockAudio())return;
+  if(kind==='hover'){let now=performance.now();if(now-lastHover<65)return;lastHover=now}
+  if(ac.state==='running'){playSound(kind);return}
+  // Only keep the latest meaningful effect; never replay a burst of stale drag sounds.
+  if(kind!=='hover')audioPending={kind,ctx:ac,time:performance.now()};
+}
+for(const type of ['pointerdown','pointerup','touchend','click','keydown'])document.addEventListener(type,unlockAudio,{passive:true,capture:true});
+function recoverAudio(){if(ac&&data.volume&&document.visibilityState==='visible')unlockAudio()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')audioPending=null;else recoverAudio()});
+window.addEventListener('pageshow',recoverAudio);window.addEventListener('focus',recoverAudio);
 // Exported links use a URL fragment, so the static host receives no template payload.
 function encode(obj){let bytes=new TextEncoder().encode(JSON.stringify(obj)),bin='';for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function decode(s){let bin=atob(s.replace(/-/g,'+').replace(/_/g,'/'));let bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))}

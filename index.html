@@ -412,10 +412,31 @@ details,.volume-panel{border-color:#d9dfea}
  .rank-mode-row .mode-choice{padding-inline:10px}
  .rank-mode-row .rank-share{min-width:74px;padding-inline:12px}
 }
+
+/* V4.17: explicit language selector and visible mute state. */
+.header .language-btn{display:inline-flex;align-items:center;justify-content:center;min-width:0;min-height:42px;background:#e4e9fa;padding:8px 12px;font-size:14px;font-weight:750;white-space:nowrap}
+.header .language-btn:hover{background:#d7e0f8}
+.language-button-content{display:inline-flex;align-items:center;gap:6px}
+.language-button-content .ui-icon{width:18px;height:18px;flex:none}
+.language-chevron{font-size:16px;line-height:1;transform:translateY(-2px);color:#525c78}
+.sound-btn.is-muted{color:#707891;background:#f0f2fa}
+.audio-test{width:100%;font-size:14px;min-height:42px;background:#fff9ec;border-color:#30364e}
+@media(max-width:700px){
+ .header .language-btn{font-size:13px;min-height:40px;padding:7px 9px}
+ .language-button-content{gap:4px}
+ .language-button-content .ui-icon{width:17px;height:17px}
+ .rank-header .actions{flex-wrap:nowrap}
+ .rank-header .language-btn{min-height:38px;padding:6px 8px}
+}
+@media(max-width:360px){
+ .header .language-btn{font-size:12px;min-height:36px;padding:6px 7px}
+ .language-chevron{font-size:14px}
+ .language-button-content .ui-icon{width:16px;height:16px}
+}
 </style></head>
 <body>
 <header id="header" class="header"></header><main id="app" class="main"></main><nav id="bottomNav" class="bottom-nav" aria-label="主要導覽"></nav>
 <section id="tray" class="tray" hidden></section><div id="quick" class="quick" hidden></div><div id="toast" class="toast" role="status" hidden></div>
 <dialog id="modal" class="dialog"></dialog>
-<script src="topics.js?v=4.16"></script><script src="photos-dimsum.js?v=4.5"></script><script src="photos-hotpot.js?v=4.5"></script><script src="photos-cats.js?v=4.5"></script><script src="photos-dogs.js?v=4.5"></script><script src="photos-47-cats-0.js?v=4.7"></script><script src="photos-47-cats-1.js?v=4.7"></script><script src="photos-47-dimsum-0.js?v=4.7"></script><script src="photos-47-dimsum-1.js?v=4.7"></script><script src="photos-47-dogs-0.js?v=4.7"></script><script src="photos-47-dogs-1.js?v=4.7"></script><script src="photos-47-dogs-2.js?v=4.7"></script><script src="photos-47-hotpot-0.js?v=4.7"></script><script src="photos-47-hotpot-1.js?v=4.7"></script><script src="app.js?v=4.16"></script>
+<script src="topics.js?v=4.16"></script><script src="photos-dimsum.js?v=4.5"></script><script src="photos-hotpot.js?v=4.5"></script><script src="photos-cats.js?v=4.5"></script><script src="photos-dogs.js?v=4.5"></script><script src="photos-47-cats-0.js?v=4.7"></script><script src="photos-47-cats-1.js?v=4.7"></script><script src="photos-47-dimsum-0.js?v=4.7"></script><script src="photos-47-dimsum-1.js?v=4.7"></script><script src="photos-47-dogs-0.js?v=4.7"></script><script src="photos-47-dogs-1.js?v=4.7"></script><script src="photos-47-dogs-2.js?v=4.7"></script><script src="photos-47-hotpot-0.js?v=4.7"></script><script src="photos-47-hotpot-1.js?v=4.7"></script><script src="app.js?v=4.17"></script>
 </body></html>
