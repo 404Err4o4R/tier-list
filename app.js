@@ -18,9 +18,44 @@ const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.ra
 const clean=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
 const validColor=(c,f='#D3D8E5')=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)?c:f;
 const clone=o=>JSON.parse(JSON.stringify(o));
-function baseLevels(){return BASE_COLORS.map((color,i)=>({id:'l'+i,name:['S','A','B','C','D','E','F'][i],color}))}
+const HANG_NAMES=['夯','頂級','人上人','NPC','拉完了'];
+const HANG_COLORS=['#ef5a50','#f4c359','#ffe76b','#faf0d8','#fffefd'];
+function rankingMode(b){return b?.mode==='hang'?'hang':'tier'}
+function baseLevels(mode='tier'){
+  const names=mode==='hang'?HANG_NAMES:['S','A','B','C','D','E','F'],colors=mode==='hang'?HANG_COLORS:BASE_COLORS;
+  return colors.map((color,i)=>({id:'l'+i,name:names[i],color}));
+}
+function defaultLevels(b){
+  const defaults=baseLevels(rankingMode(b));
+  return b.levels.length===defaults.length&&b.levels.every((l,n)=>l.name===defaults[n].name&&l.color.toLowerCase()===defaults[n].color.toLowerCase());
+}
+function convertRankingMode(b,next){
+  if(rankingMode(b)===next)return;
+  const oldMode=rankingMode(b),old=b.levels,fresh=baseLevels(next);
+  const defaultMap=oldMode==='tier'?[0,1,2,2,3,3,4]:[0,1,3,5,6];
+  const useDefaultMap=defaultLevels(b);
+  for(const item of b.items){
+    const index=old.findIndex(l=>l.id===item.zone);
+    if(index<0){item.zone='pool';continue}
+    const mapped=useDefaultMap?defaultMap[index]:old.length===1?0:Math.round(index*(fresh.length-1)/(old.length-1));
+    item.zone=fresh[Math.max(0,Math.min(fresh.length-1,mapped))].id;
+  }
+  b.levels=fresh;b.mode=next;
+}
+function boardClass(b){return 'board'+(rankingMode(b)==='hang'?' hang-board':'')}
+function rankingModeControl(mode,onChange){
+  return h('div',{class:'mode-switch',role:'group','aria-label':'排行榜模式'},
+    ...[['tier','Tier List'],['hang','從夯到拉']].map(([id,label])=>btn(label,()=>onChange(id),'mode-choice'+(id===mode?' active':''),{'aria-pressed':id===mode?'true':'false'})));
+}
+function switchRankingMode(next){
+  if(!box||rankingMode(box)===next)return;
+  const message=(rankedCount(box)?'已排名方塊將按級別高低轉換；合併後的細分排名可能無法還原。':'')+(!defaultLevels(box)?'自訂級別將被新模式的預設級別取代。':'')+'確定切換？';
+  if((rankedCount(box)||!defaultLevels(box))&&!confirm(message))return;
+  snapshot();convertRankingMode(box,next);selected=null;lastTap=null;touchBox();render();
+}
+
 function itemColor(name,index,palette='pastel',flavor=false){return (flavor&&FLAVOR[name])||PALETTES[palette]?.[index%PALETTES[palette].length]||PALETTES.pastel[index%PALETTES.pastel.length]}
-function makeBox(title,names,options={}){let now=Date.now();return{id:uid(),templateId:options.templateId||null,title,description:options.description||'',category:options.category||'',created:now,modified:now,palette:options.palette||'pastel',levels:clone(options.levels||baseLevels()),items:names.map((name,i)=>({id:uid(),name,color:itemColor(name,i,options.palette,options.templateId==='tangyuan'),zone:'pool',...(options.templateId?{presetName:name,photoId:PRESETS.find(t=>t.id===options.templateId)?.photos?.[name]}:{})}))}}
+function makeBox(title,names,options={}){let now=Date.now();return{id:uid(),templateId:options.templateId||null,title,description:options.description||'',category:options.category||'',created:now,modified:now,palette:options.palette||'pastel',mode:rankingMode(options),levels:clone(options.levels||baseLevels(rankingMode(options))),items:names.map((name,i)=>({id:uid(),name,color:itemColor(name,i,options.palette,options.templateId==='tangyuan'),zone:'pool',...(options.templateId?{presetName:name,photoId:PRESETS.find(t=>t.id===options.templateId)?.photos?.[name]}:{})}))}}
 let data={boxes:[],sound:true,volume:70};
 function migrate(){try{let current=JSON.parse(localStorage.getItem(KEY));if(current?.boxes&&Array.isArray(current.boxes)){data=current;return}let old=JSON.parse(localStorage.getItem('tier-list-v2'));if(!old?.topics){let first=JSON.parse(localStorage.getItem('tangyuan-v1'));if(first?.items)old={topics:[{id:'tangyuan',title:'湯圓',items:first.items,labels:first.labels||{}}],sound:true}}
 if(!old?.topics)return;data.sound=old.sound!==false;data.volume=Number.isFinite(old.volume)?old.volume:70;
@@ -55,7 +90,7 @@ function blankBox(b){let c=clone(b);c.items.forEach(i=>i.zone='pool');c.drawId=n
 function storeTemplate(b){let copy=blankBox(b),previous=data.boxes.slice();copy.modified=Date.now();let i=data.boxes.findIndex(x=>x.id===copy.id);if(i>=0)data.boxes[i]=copy;else data.boxes.push(copy);if(!save()){data.boxes=previous;return false}return true}
 
 function snapshot(){if(box){undo.push(clone(box));if(undo.length>40)undo.shift()}}
-function nav(where){if(/^#(?:play|game|tier)=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);if(where==='create')createDraft={title:'',description:'',category:'',items:'',palette:'pastel',levels:baseLevels(),random:false,editing:null};page=where;selected=null;lastTap=null;render();window.scrollTo(0,0)}
+function nav(where){if(/^#(?:play|game|tier)=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);if(where==='create')createDraft={title:'',description:'',category:'',items:'',palette:'pastel',mode:'tier',levels:baseLevels(),random:false,editing:null};page=where;selected=null;lastTap=null;render();window.scrollTo(0,0)}
 function openBox(b){box=blankBox(b);page='rank';selected=null;undo=[];lastTap=null;previousReveal=null;render();window.scrollTo(0,0)}
 function navButtons(bottom=false){let entries=[['explore','探索','⌂'],['create','建立','＋'],['mine','我的','▣']];return entries.map(([id,name,icon])=>btn(bottom?h('span',{class:'nav-content'},h('span',{class:'nav-symbol','aria-hidden':'true'},icon),h('span',{class:'nav-label'},name)):name,()=>nav(id),page===id?'active':'',{'aria-current':page===id?'page':null}))}
 function icon(kind){let paths=kind==='lang'?'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>':'<path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>';let e=h('span',{class:'ui-icon','aria-hidden':'true'});e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>';return e}
@@ -69,7 +104,7 @@ function templateCover(t){return h('div',{class:'template-cover emoji-cover',dat
 function rankedCount(b){return b.items.filter(i=>i.zone!=='pool').length}
 function choosePrimary(list){return [...list].sort((a,b)=>Number(rankedCount(b)>0)-Number(rankedCount(a)>0)||b.modified-a.modified)[0]}
 function presetPublished(id){return PUBLISHED_PRESETS.has(id)}
-function presetBox(t){return makeBox(t.title,t.items,{templateId:t.id,category:t.category||'飲食'})}
+function presetBox(t,mode='tier'){return makeBox(t.title,t.items,{templateId:t.id,category:t.category||'飲食',mode})}
 function openTemplate(t){if(!presetPublished(t.id)){toast('此主題暫未上架');return}openBox(presetBox(t))}
 
 function renderExplore(app){
@@ -86,8 +121,8 @@ function copyBox(b){let c=clone(b);c.id=uid();c.title=b.title+'（副本）';c.c
 function deleteBox(b){if(!confirm('確定刪除「'+b.title+'」？此動作無法復原。'))return;data.boxes=data.boxes.filter(x=>x.id!==b.id);save();nav('mine')}
 function presetGroupId(b){if(b.templateId)return b.templateId;let names=JSON.stringify(b.items.map(i=>i.name).sort());return PRESETS.find(t=>t.title===b.title.trim().replace(/（副本）$/,'')&&JSON.stringify([...t.items].sort())===names)?.id||null}
 function groupKey(b){let p=presetGroupId(b);return p?'template:'+p:'custom:'+JSON.stringify([b.title.trim().replace(/（副本）$/,''),b.items.map(i=>i.name).sort()])}
-function signature(b){return JSON.stringify([b.title,b.category||'',b.description||'',b.palette||'pastel',b.levels.map(l=>[l.name,l.color]),b.items.map(i=>[i.name,i.color,b.levels.findIndex(l=>l.id===i.zone)])])}
-function emptySignature(b){return JSON.stringify([b.title,b.category||'',b.description||'',b.palette||'pastel',b.levels.map(l=>[l.name,l.color]),b.items.map(i=>[i.name,i.color,i.photoId||null]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))])}
+function signature(b){return JSON.stringify([b.title,b.category||'',b.description||'',b.palette||'pastel',rankingMode(b),b.levels.map(l=>[l.name,l.color]),b.items.map(i=>[i.name,i.color,b.levels.findIndex(l=>l.id===i.zone)])])}
+function emptySignature(b){return JSON.stringify([b.title,b.category||'',b.description||'',b.palette||'pastel',rankingMode(b),b.levels.map(l=>[l.name,l.color]),b.items.map(i=>[i.name,i.color,i.photoId||null]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))])}
 function blankDuplicates(list){let seen=new Set(),ids=[];for(let b of [...list].sort((a,b)=>b.modified-a.modified)){if(rankedCount(b))continue;let sig=emptySignature(b);if(seen.has(sig))ids.push(b.id);else seen.add(sig)}return ids}
 function resetPersonal(b){if(confirm('將「'+b.title+'」的所有項目移回待排名區？')){b.items.forEach(i=>i.zone='pool');b.drawId=null;b.modified=Date.now();save();render()}}
 function boxActions(b){return h('div',{class:'box-actions'},btn('編輯',()=>editBox(b),'btn small'),btn('複製',()=>copyBox(b),'btn small'),btn('分享',()=>{box=b;shareDialog()},'btn small'),btn('刪除',()=>deleteBox(b),'btn small danger'))}
@@ -102,16 +137,16 @@ h('input',{type:'color',value:l.color,'aria-label':'級別顏色 '+l.name,oninpu
 h('input',{type:'text',maxlength:16,value:l.name,'aria-label':'級別名稱',oninput:e=>{l.name=e.target.value;changed?.()}}),
 btn('×',()=>{if(levels.length>1){levels.splice(i,1);changed?.();draw()}},'icon-btn',{disabled:levels.length===1,'aria-label':'刪除級別 '+l.name}));
 root.append(row)});root.append(btn('＋ 新增級別',()=>{levels.push({id:uid(),name:'新級別',color:PALETTES.pastel[levels.length%PALETTES.pastel.length]});changed?.();draw()},'btn',{disabled:levels.length>=12}))}draw();return root}
-function editBox(b){createDraft={title:b.title,description:b.description||'',category:b.category||'',items:b.items.map(i=>i.name).join('\n'),palette:b.palette||'pastel',levels:clone(b.levels),random:false,editing:b.id,source:clone(b),fromRank:page==='rank'};page='create';selected=null;render();window.scrollTo(0,0)}
+function editBox(b){createDraft={title:b.title,description:b.description||'',category:b.category||'',items:b.items.map(i=>i.name).join('\n'),palette:b.palette||'pastel',mode:rankingMode(b),levels:clone(b.levels),random:false,editing:b.id,source:clone(b),fromRank:page==='rank'};page='create';selected=null;render();window.scrollTo(0,0)}
 function renderCreate(app){let d=createDraft;if(!d){nav('create');return}const name=h('input',{type:'text',required:true,maxlength:40,placeholder:'例如：茶餐廳飲品',value:d.title,oninput:e=>d.title=e.target.value});const itemInput=h('textarea',{required:true,placeholder:'每行輸入一個項目\n凍奶茶\n檸檬茶\n鴛鴦',value:d.items,oninput:e=>{d.items=e.target.value;count.textContent=parseItems(d.items).length+' 個項目（最多 '+LIMIT+'）'}});const count=caption(parseItems(d.items).length+' 個項目（最多 '+LIMIT+'）');
 const paletteSelect=h('select',{onchange:e=>d.palette=e.target.value},Object.entries({pastel:'柔和多色',bright:'明亮多色',mono:'奶油單色'}).map(([v,n])=>h('option',{value:v},n)));paletteSelect.value=d.palette;
 const advanced=h('details',{},h('summary',{},'進階設定'),h('div',{},h('div',{class:'form-grid'},field('分類',h('input',{type:'text',maxlength:24,value:d.category,placeholder:'例如：飲食',oninput:e=>d.category=e.target.value})),field('方塊配色',paletteSelect)),field('描述（選填）',h('input',{type:'text',maxlength:120,value:d.description,oninput:e=>d.description=e.target.value})),h('div',{class:'level-editor-section'},h('h3',{},'級別管理'),caption('拖曳或使用上下按鈕調整順序；刪除級別後其項目回到待排名區。'),levelEditor(d.levels)),h('label',{class:'check'},h('input',{type:'checkbox',checked:d.random,onchange:e=>d.random=e.target.checked}),'隨機排列待排名項目')));
-const form=h('form',{class:'form-panel',onsubmit:e=>{e.preventDefault();submitCreate(d)}},field('排行榜名稱',name),field('排名項目（每行一項）',itemInput),count,advanced,h('div',{class:'actions'},btn('取消',()=>{if(d.fromRank){page='rank';render()}else nav('mine')}),h('button',{type:'submit',class:'btn primary'},d.editing?'儲存模板並開始':'建立並開始排名')));
+const form=h('form',{class:'form-panel',onsubmit:e=>{e.preventDefault();submitCreate(d)}},field('排行榜名稱',name),h('div',{class:'field'},h('label',{},'排行榜模式'),rankingModeControl(rankingMode(d),next=>{if(next===rankingMode(d))return;if(!defaultLevels(d)&&!confirm('切換模式會以預設級別取代目前的自訂級別，確定切換？'))return;d.mode=next;d.levels=baseLevels(next);render()})),field('排名項目（每行一項）',itemInput),count,advanced,h('div',{class:'actions'},btn('取消',()=>{if(d.fromRank){page='rank';render()}else nav('mine')}),h('button',{type:'submit',class:'btn primary'},d.editing?'儲存模板並開始':'建立並開始排名')));
 app.append(h('div',{class:'form-page'},h('div',{class:'section-head'},h('h2',{},d.editing?'編輯排行榜':'建立排行榜')),form))}
 function parseItems(text){return text.split(/\r?\n/).map(s=>clean(s,60)).filter(Boolean)}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
 function submitCreate(d){let title=clean(d.title,40),names=parseItems(d.items);if(!title||!names.length){toast('請輸入名稱及至少一個項目');return}if(names.length>LIMIT){toast('每份排行榜最多 '+LIMIT+' 個項目');return}let levels=d.levels.map(l=>({...l,name:clean(l.name,16)||'級別'}));let b=d.editing?clone(d.source):null;
-if(b){let old=[...b.items],used=new Set();let list=names.map((name,i)=>{let found=old.find(x=>x.name===name&&!used.has(x.id));if(found){used.add(found.id);return {...found,color:b.palette===d.palette?found.color:itemColor(name,i,d.palette),zone:levels.some(l=>l.id===found.zone)?found.zone:'pool'}}return {id:uid(),name,color:itemColor(name,i,d.palette),zone:'pool'}});b.title=title;b.category=clean(d.category,24);b.description=clean(d.description,120);b.palette=d.palette;b.levels=levels;b.items=list;b.modified=Date.now()}else{b=makeBox(title,names,{category:clean(d.category,24),description:clean(d.description,120),palette:d.palette,levels})}
+if(b){let old=[...b.items],used=new Set();let list=names.map((name,i)=>{let found=old.find(x=>x.name===name&&!used.has(x.id));if(found){used.add(found.id);return {...found,color:b.palette===d.palette?found.color:itemColor(name,i,d.palette),zone:levels.some(l=>l.id===found.zone)?found.zone:'pool'}}return {id:uid(),name,color:itemColor(name,i,d.palette),zone:'pool'}});b.title=title;b.category=clean(d.category,24);b.description=clean(d.description,120);b.palette=d.palette;b.mode=rankingMode(d);b.levels=levels;b.items=list;b.modified=Date.now()}else{b=makeBox(title,names,{category:clean(d.category,24),description:clean(d.description,120),palette:d.palette,mode:rankingMode(d),levels})}
 if(d.random){let p=b.items.filter(x=>x.zone==='pool');shuffle(p);b.items=b.items.filter(x=>x.zone!=='pool').concat(p)}if(storeTemplate(b))openBox(b)}
 // Ranking
 function units(name){let n=0;for(let ch of Array.from(name))n+=/[\u0000-\u007f]/.test(ch)?.55:1;return n}
@@ -126,7 +161,7 @@ node.addEventListener('click',e=>{if(e.detail===0)pick(item.id)});node.addEventL
 function ensureDraw(exclude=null){let pending=box.items.filter(i=>i.zone==='pool');let existing=pending.find(i=>i.id===box.drawId);if(existing&&existing.id!==exclude)return existing;let candidates=pending.filter(i=>i.id!==exclude);let next=candidates.length?candidates[Math.floor(Math.random()*candidates.length)]:(pending[0]||null);if(box.drawId!==(next?.id||null)){box.drawId=next?.id||null}return next}
 function revealNext(){let old=box.drawId;ensureDraw(old);selected=null;lastTap=null;sfx('pickup');render()}
 function renderRank(app,trayLeft=0){const done=rankedCount(box);let panel=h('section',{class:'rank-panel'},h('div',{class:'summary'},h('h2',{},boxLabel(box)),h('div',{class:'rank-tools'},box.items.some(photoFor)?btn('ⓘ',()=>photoDialog(box),'btn small',{'aria-label':'圖片來源',title:'圖片來源'}):null,caption('點擊方塊可改名'))),h('div',{class:'summary rank-progress'},caption(done+' / '+box.items.length+' 已排名'),h('div',{class:'actions'},btn('↻ 重置',resetRanking,'btn small undo-btn',{disabled:!done,'aria-label':'重置'}),btn('級別管理',levelDialog,'btn small'))));
-let board=h('div',{class:'board',id:'board'});for(let l of box.levels){let row=h('div',{class:'tier'},btn(l.name,()=>renameLevel(l),'tier-label',{style:{background:l.color},title:'修改 '+l.name+' 級別'}),h('div',{class:'zone',dataset:{zone:l.id}},box.items.filter(i=>i.zone===l.id).map(tileNode)));board.append(row)}panel.append(board);app.append(panel);
+panel.append(h('div',{class:'rank-mode-row'},rankingModeControl(rankingMode(box),switchRankingMode)));let board=h('div',{class:boardClass(box),id:'board'});for(let l of box.levels){let row=h('div',{class:'tier'},btn(l.name,()=>renameLevel(l),'tier-label',{style:{background:l.color},title:'修改 '+l.name+' 級別'}),h('div',{class:'zone',dataset:{zone:l.id}},box.items.filter(i=>i.zone===l.id).map(tileNode)));board.append(row)}panel.append(board);app.append(panel);
 let tray=$('#tray'),pending=box.items.filter(i=>i.zone==='pool'),current=ensureDraw(),newReveal=current&&current.id!==previousReveal;previousReveal=current?.id||null;
 let draw=current?tileNode(current):btn('+',customTileDialog,'tile custom-add',{'aria-label':'新增自訂方塊',title:'新增自訂方塊',disabled:box.items.length>=LIMIT});if(newReveal)draw.classList.add('reveal');
 let revealArea=h('div',{class:'draw-area'+(!current?' empty-draw':''),id:'trayList',dataset:{zone:'pool'},'aria-label':'待排名區'},draw);
@@ -171,7 +206,7 @@ document.addEventListener('pointerdown',unlockAudio,{passive:true,capture:true})
 // Exported links use a URL fragment, so the static host receives no template payload.
 function encode(obj){let bytes=new TextEncoder().encode(JSON.stringify(obj)),bin='';for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function decode(s){let bin=atob(s.replace(/-/g,'+').replace(/_/g,'/'));let bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))}
-function sharePayload(b){return {v:1,type:'template',templateId:b.templateId,title:b.title,category:b.category||'',description:b.description||'',palette:b.palette,levels:b.levels.map(l=>({name:l.name,color:l.color})),items:b.items.map(i=>({name:i.name,presetName:i.presetName,photoId:i.photoId,color:i.color}))}}
+function sharePayload(b){return {v:1,type:'template',templateId:b.templateId,title:b.title,category:b.category||'',description:b.description||'',palette:b.palette,mode:rankingMode(b),levels:b.levels.map(l=>({name:l.name,color:l.color})),items:b.items.map(i=>({name:i.name,presetName:i.presetName,photoId:i.photoId,color:i.color}))}}
 function toBase64Url(bytes){let bin='';for(const byte of bytes)bin+=String.fromCharCode(byte);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function fromBase64Url(s){return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))}
 async function packShare(raw){
@@ -190,13 +225,13 @@ async function unpackShare(s){
 async function makeShareUrl(b){
   const base=location.origin+location.pathname;
   const preset=PRESETS.find(t=>t.id===b.templateId&&presetPublished(t.id));
-  if(preset&&emptySignature(b)===emptySignature(presetBox(preset)))return base+'#play='+encodeURIComponent(preset.id);
+  if(preset&&emptySignature(b)===emptySignature(presetBox(preset,rankingMode(b))))return base+'#play='+encodeURIComponent(preset.id)+(rankingMode(b)==='hang'?'&mode=hang':'');
   const url=base+'#game='+await packShare(sharePayload(b));if(url.length>MAX_SHARE)throw Error('Link too long');return url
 }
 function shareDialog(){let b=box;const option=(icon,title,desc,fn)=>btn(h('span',{class:'share-option-content'},h('span',{class:'share-option-icon','aria-hidden':'true'},icon),h('span',{class:'share-option-copy'},h('strong',{},title),h('small',{},desc))),fn,'share-option');
 let ui=h('div',{},option('↗','分享網址','複製網址或傳給朋友。',()=>shareLink(b)),option('▧','匯出圖片','下載目前排版的 PNG。',()=>{closeModal();exportPNG(b)}));modal('分享「'+b.title+'」',ui)}
 async function shareLink(b){let url;try{url=await makeShareUrl(b)}catch{toast('排行榜太大，分享連結過長。請縮短項目或匯出圖片。');return}const input=h('input',{type:'text',readonly:'readonly',value:url,'aria-label':'分享連結'});let content=h('div',{},caption('朋友開啟網址後可直接開始排名，不會看到你的結果。'),field('分享網址',input),h('div',{class:'actions'},btn('複製連結',async()=>{try{await navigator.clipboard.writeText(url);toast('已複製連結')}catch{input.select();toast('請長按或選取連結複製')}},'btn primary'),navigator.share?btn('分享',async()=>{try{await navigator.share({title:'Tier Box · '+b.title,url})}catch{}}):null,btn('返回',shareDialog)));modal('分享網址',content)}
-function validatePayload(raw){if(!raw||raw.v!==1||!['result','template'].includes(raw.type)||!Array.isArray(raw.levels)||raw.levels.length<1||raw.levels.length>12||!Array.isArray(raw.items)||raw.items.length>LIMIT)throw new Error('Invalid template');let title=clean(raw.title,40);if(!title)throw new Error('Invalid title');let levels=raw.levels.map((l,i)=>({id:uid(),name:clean(l.name,16)||'級別',color:validColor(l.color,BASE_COLORS[i%7])}));let b=makeBox(title,[],{templateId:PRESETS.some(t=>t.id===raw.templateId)?raw.templateId:null,levels,category:clean(raw.category,24),description:clean(raw.description,120),palette:Object.hasOwn(PALETTES,raw.palette)?raw.palette:'pastel'});b.items=raw.items.map((i,k)=>{let name=clean(i.name,60);if(!name)throw new Error('Invalid item');return{id:uid(),name,presetName:i.presetName===name?name:undefined,photoId:Object.hasOwn(PHOTO_ASSETS,i.photoId)?i.photoId:undefined,color:validColor(i.color,itemColor(name,k,b.palette)),zone:raw.type==='result'&&Number.isInteger(i.rank)&&levels[i.rank]?levels[i.rank].id:'pool'}});return b}
+function validatePayload(raw){if(!raw||raw.v!==1||!['result','template'].includes(raw.type)||!Array.isArray(raw.levels)||raw.levels.length<1||raw.levels.length>12||!Array.isArray(raw.items)||raw.items.length>LIMIT)throw new Error('Invalid template');let title=clean(raw.title,40);if(!title)throw new Error('Invalid title');let levels=raw.levels.map((l,i)=>({id:uid(),name:clean(l.name,16)||'級別',color:validColor(l.color,BASE_COLORS[i%7])}));let b=makeBox(title,[],{templateId:PRESETS.some(t=>t.id===raw.templateId)?raw.templateId:null,levels,mode:rankingMode(raw),category:clean(raw.category,24),description:clean(raw.description,120),palette:Object.hasOwn(PALETTES,raw.palette)?raw.palette:'pastel'});b.items=raw.items.map((i,k)=>{let name=clean(i.name,60);if(!name)throw new Error('Invalid item');return{id:uid(),name,presetName:i.presetName===name?name:undefined,photoId:Object.hasOwn(PHOTO_ASSETS,i.photoId)?i.photoId:undefined,color:validColor(i.color,itemColor(name,k,b.palette)),zone:raw.type==='result'&&Number.isInteger(i.rank)&&levels[i.rank]?levels[i.rank].id:'pool'}});return b}
 let sharedOpenToken=0;
 async function previewShared(){
   const token=++sharedOpenToken,hash=location.hash;
@@ -205,9 +240,9 @@ async function previewShared(){
     if(hash.length>MAX_SHARE)throw Error('Link too long');
     let b;
     if(hash.startsWith('#play=')){
-      const id=decodeURIComponent(hash.slice(6)),preset=PRESETS.find(t=>t.id===id);
+      const params=new URLSearchParams(hash.slice(1)),id=params.get('play'),preset=PRESETS.find(t=>t.id===id);
       if(!preset||!presetPublished(id))throw Error('Unavailable theme');
-      b=presetBox(preset);
+      b=presetBox(preset,params.get('mode')==='hang'?'hang':'tier');
     }else{
       const raw=hash.startsWith('#game=')?await unpackShare(hash.slice(6)):decode(hash.slice(6));
       b=validatePayload(raw);
@@ -223,7 +258,7 @@ async function previewShared(){
 // Responsive export: measure a duplicate using exactly the same responsive board CSS.
 function createExportBoard(b){
   let stage=h('div',{class:'rank-main export-stage','aria-hidden':'true',style:{position:'fixed',left:'-10000px',top:'0',width:document.documentElement.clientWidth+'px',visibility:'hidden',pointerEvents:'none',margin:'0',paddingBottom:'0'}});
-  let board=h('div',{class:'board'}),panel=h('section',{class:'rank-panel'},board);
+  let board=h('div',{class:boardClass(b)}),panel=h('section',{class:'rank-panel'},board);
   for(let l of b.levels){let label=h('button',{class:'tier-label',type:'button',style:{background:l.color}},l.name);
     let zone=h('div',{class:'zone'},b.items.filter(item=>item.zone===l.id).map(item=>tileVisual(item)));
     board.append(h('div',{class:'tier'},label,zone));
