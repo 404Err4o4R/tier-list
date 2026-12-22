@@ -75,10 +75,124 @@
 .tray{position:static;inset:auto;z-index:auto;max-width:1120px;margin:16px auto 0;padding:0 24px calc(12px + env(safe-area-inset-bottom));}
 .draw-area{padding:4px;max-width:100%}
 @media(max-width:700px){.rank-main{padding-bottom:0}.tray{padding:0 8px calc(12px + env(safe-area-inset-bottom));}}
+/* V4.9: typography, spacing and responsive layout polish. */
+:root{--text-size:16px;--secondary-size:14px}
+body{font-size:var(--text-size);line-height:1.55}
+h1,h2,h3{line-height:1.3}
+.muted,.small,.footer-note{font-size:var(--secondary-size);line-height:1.5}
+.hero p,.field label,.check{font-size:15px;line-height:1.55}
+.hero h2{margin-bottom:8px}
+.header,.section-head,.card-title,.summary{column-gap:12px;row-gap:8px}
+.section-head{flex-wrap:wrap;margin-bottom:16px}
+.section-head h2,.rank-panel h2,.card-title>div{min-width:0;overflow-wrap:anywhere}
+.search{width:min(100%,200px);flex:0 1 200px;font-size:16px;min-height:40px}
+.cards{align-items:start;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.template-card,.box-card{min-width:0;padding:16px}
+.template-card .card-title h3,.box-card h3{font-size:18px;margin:0 0 5px}
+.template-card .card-title{align-items:center}
+.template-cover{margin-bottom:14px}
+.box-actions{gap:8px;margin-top:14px}
+.box-actions .btn,.version-row .btn{min-height:38px}
+.version-row{padding:12px 0}
+.btn,.nav button{font-size:15px;min-height:42px;line-height:1.3}
+.btn.small{font-size:14px;min-height:36px;line-height:1.35;padding:7px 10px}
+.icon-btn{min-width:42px;min-height:42px}
+.gear-btn{min-width:40px;min-height:40px}
+.form-panel{gap:16px}
+.field{gap:7px;min-width:0}
+.field input,.field textarea,.field select,.level-row input[type=text]{font-size:16px;line-height:1.5}
+.field input,.field select{min-height:44px}
+.field textarea{line-height:1.65}
+details>div{display:grid;gap:16px}
+.form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.level-editor-section{display:grid;gap:7px}
+.level-row{grid-template-columns:34px 40px minmax(0,1fr) 42px;gap:8px;margin:10px 0}
+.reorder{gap:3px}
+.reorder button{min-height:26px;line-height:1.1}
+.level-row input[type=text]{width:100%;min-height:44px}
+.check{align-items:flex-start}
+.check input{flex:none;width:18px;height:18px;margin-top:3px}
+.dialog{max-height:85dvh}
+.dialog .section-head{align-items:flex-start;flex-wrap:nowrap;margin-bottom:16px}
+.dialog .section-head h2{margin:0;min-width:0;overflow-wrap:anywhere;line-height:1.4}
+.dialog .section-head .icon-btn{flex:none}
+.dialog .field,.dialog .actions{margin-top:16px}
+.share-option{padding:14px;margin:10px 0;white-space:normal;min-height:68px}
+.share-option-content{width:100%;min-width:0;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center}
+.share-option .share-option-icon{font-size:21px;text-align:center;line-height:1.2}
+.share-option .share-option-copy{min-width:0;text-align:left;font-size:16px;line-height:1.4}
+.share-option .share-option-copy strong{display:block;font-size:16px;line-height:1.4;margin-bottom:5px}
+.share-option .share-option-copy small{display:block;font-size:14px;line-height:1.5}
+.language-options .btn{min-height:44px;font-size:16px}
+.volume-ends{font-size:13px}
+.volume-value{min-width:4ch;text-align:right}
+.rank-panel h2{font-size:22px}
+.rank-progress{margin:10px 0 12px}
+.rank-tools{gap:8px;flex-wrap:wrap;min-width:0}
+.rank-progress .muted{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank-progress .actions{gap:8px}
+.zone{align-items:center;gap:6px}
+.tier-label{line-height:1.35}
+.tile .tile-text{font-size:clamp(12px,calc(var(--tile)*.22),17px);line-height:1.35;font-weight:650;min-width:0}
+.tile .tile-text.balanced,.tile .tile-text.short{display:block;white-space:pre;overflow:visible;letter-spacing:0;line-height:1.3;font-size:clamp(12px,calc(var(--tile)*.24),18px)}
+.tile.extra{height:auto;min-height:var(--tile);padding:7px}
+.tile.extra .tile-text{display:block;overflow:visible;line-height:1.45}
+.tile.photo-tile{padding:0;border:0;box-shadow:none}
+.tray{margin-top:16px}
+.bottom-nav button .nav-content{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bottom-nav button .nav-symbol{font-size:22px;line-height:1.1}
+.bottom-nav button .nav-label{font-size:13px;line-height:1.3}
+@media(max-width:700px){
+  .main{padding:8px 13px calc(104px + env(safe-area-inset-bottom))}
+  .header{gap:8px}
+  .header .brand{min-width:0;gap:6px}
+  .header .brand h1{font-size:24px}
+  .hero{padding:18px}
+  .hero p{font-size:14px}
+  .section-head{gap:10px;margin-bottom:14px}
+  .section-head h2{font-size:21px}
+  .search{flex:0 1 148px;width:148px;min-height:40px}
+  .cards{grid-template-columns:1fr;gap:12px}
+  .template-card,.box-card{padding:14px}
+  .form-panel{padding:14px;gap:16px}
+  .form-grid{grid-template-columns:1fr}
+  .level-row{grid-template-columns:32px 36px minmax(0,1fr) 38px;gap:6px}
+  .level-row input[type=color]{width:36px;height:36px}
+  .level-row .icon-btn{min-width:38px;min-height:42px}
+  .level-row .reorder button{min-height:26px}
+  .dialog{padding:16px;max-height:85dvh}
+  .volume-dialog{padding:20px}
+  .rank-header .brand h1{font-size:18px}
+  .rank-header{gap:6px;padding:9px 8px 8px}
+  .rank-header .brand{gap:5px}
+  .rank-header .actions{gap:5px}
+  .rank-header .actions .gear-btn{width:38px;height:38px;min-width:38px;min-height:38px}
+  .rank-header .brand .btn,.rank-header .actions .btn.primary{font-size:13px;min-height:38px;padding:6px 8px}
+  .rank-header .actions .gear-btn .ui-icon{width:20px;height:20px}
+  .rank-panel h2{font-size:19px}
+  .rank-panel .muted{font-size:13px}
+  .rank-tools{gap:5px}
+  .rank-tools .btn.small{font-size:14px;min-height:32px;padding:5px 8px}
+  .rank-progress .actions{gap:6px}
+  .rank-progress .actions .btn{font-size:13px;min-height:36px;padding:6px 9px}
+  .zone{gap:4px}
+  .bottom-nav button{min-height:48px}
+}
+@media(max-width:360px){
+  .section-head .search{flex:1 1 100%;width:100%}
+  .rank-header .brand h1{font-size:17px}
+  .rank-header .brand .btn,.rank-header .actions .btn.primary{padding-inline:6px}
+  .rank-header .actions .gear-btn{width:36px;height:36px;min-width:36px;min-height:36px}
+  .rank-progress .actions{gap:4px}
+  .rank-progress .actions .btn{padding-inline:7px}
+  .dialog{padding:14px}
+  .share-option{padding:10px}
+  .share-option-content{grid-template-columns:26px minmax(0,1fr);gap:8px}
+}
 </style></head>
 <body>
 <header id="header" class="header"></header><main id="app" class="main"></main><nav id="bottomNav" class="bottom-nav" aria-label="主要導覽"></nav>
 <section id="tray" class="tray" hidden></section><div id="quick" class="quick" hidden></div><div id="toast" class="toast" role="status" hidden></div>
 <dialog id="modal" class="dialog"></dialog>
-<script src="topics.js?v=4.7"></script><script src="photos-dimsum.js?v=4.5"></script><script src="photos-hotpot.js?v=4.5"></script><script src="photos-cats.js?v=4.5"></script><script src="photos-dogs.js?v=4.5"></script><script src="photos-47-cats-0.js?v=4.7"></script><script src="photos-47-cats-1.js?v=4.7"></script><script src="photos-47-dimsum-0.js?v=4.7"></script><script src="photos-47-dimsum-1.js?v=4.7"></script><script src="photos-47-dogs-0.js?v=4.7"></script><script src="photos-47-dogs-1.js?v=4.7"></script><script src="photos-47-dogs-2.js?v=4.7"></script><script src="photos-47-hotpot-0.js?v=4.7"></script><script src="photos-47-hotpot-1.js?v=4.7"></script><script src="app.js?v=4.8"></script>
+<script src="topics.js?v=4.7"></script><script src="photos-dimsum.js?v=4.5"></script><script src="photos-hotpot.js?v=4.5"></script><script src="photos-cats.js?v=4.5"></script><script src="photos-dogs.js?v=4.5"></script><script src="photos-47-cats-0.js?v=4.7"></script><script src="photos-47-cats-1.js?v=4.7"></script><script src="photos-47-dimsum-0.js?v=4.7"></script><script src="photos-47-dimsum-1.js?v=4.7"></script><script src="photos-47-dogs-0.js?v=4.7"></script><script src="photos-47-dogs-1.js?v=4.7"></script><script src="photos-47-dogs-2.js?v=4.7"></script><script src="photos-47-hotpot-0.js?v=4.7"></script><script src="photos-47-hotpot-1.js?v=4.7"></script><script src="app.js?v=4.9"></script>
 </body></html>
