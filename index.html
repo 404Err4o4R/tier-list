@@ -54,10 +54,24 @@
 .volume-slider{appearance:none;-webkit-appearance:none;display:block;width:100%;height:8px;border:0;border-radius:999px;background:linear-gradient(to right,#819d78 0%,#819d78 var(--volume),#e8ded0 var(--volume),#e8ded0 100%);margin:10px 0 2px}
 .volume-slider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:24px;height:24px;background:#fffdfa;border:2px solid #809b77;border-radius:50%;box-shadow:0 2px 5px #68523b23}
 .volume-slider::-moz-range-thumb{width:21px;height:21px;background:#fffdfa;border:2px solid #809b77;border-radius:50%}
+
+/* V4.5: floating draw, bilingual icon controls, licensed photo tiles */
+.tray{background:transparent;border:0;box-shadow:none;pointer-events:none}
+.draw-area,.draw-area>.tile{pointer-events:auto}
+.draw-area{background:transparent}
+.ui-icon{display:grid;place-items:center;width:21px;height:21px}
+.ui-icon svg{width:100%;height:100%}
+.language-options{display:grid;gap:9px}.language-options .btn{text-align:left;padding:12px 16px}
+.rank-tools{display:flex;align-items:center;gap:5px}
+.photo-tile{display:flex;flex-direction:column;padding:0!important;gap:0}
+.photo-tile img{width:100%;height:0;flex:1 1 auto;min-height:0;object-fit:cover;pointer-events:none;display:block}
+.photo-tile .tile-text{flex:none;font-size:clamp(9px,2.7vw,12px);line-height:1.12;padding:3px 1px;-webkit-line-clamp:2;max-width:100%;overflow-wrap:anywhere}
+.photo-sources{display:grid;gap:8px}.photo-sources a{color:var(--green);padding:6px 0;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.rank-header .brand h1{font-size:17px}.rank-header .gear-btn{width:32px;height:34px}.rank-header .gear-btn .ui-icon{width:19px;height:19px}.rank-header .brand .btn{padding:7px 6px;font-size:12px}.rank-header .actions{gap:4px}.rank-header .actions .btn.primary{padding:7px 8px}}
 </style></head>
 <body>
 <header id="header" class="header"></header><main id="app" class="main"></main><nav id="bottomNav" class="bottom-nav" aria-label="主要導覽"></nav>
 <section id="tray" class="tray" hidden></section><div id="quick" class="quick" hidden></div><div id="toast" class="toast" role="status" hidden></div>
 <dialog id="modal" class="dialog"></dialog>
-<script src="topics.js?v=4"></script><script src="app.js?v=4.4"></script>
+<script src="topics.js?v=4.5"></script><script src="photos-dimsum.js?v=4.5"></script><script src="photos-hotpot.js?v=4.5"></script><script src="photos-cats.js?v=4.5"></script><script src="photos-dogs.js?v=4.5"></script><script src="app.js?v=4.5"></script>
 </body></html>
