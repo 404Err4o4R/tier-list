@@ -359,10 +359,26 @@ details,.volume-panel{border-color:#d9dfea}
 @media(max-width:379px){.explore-heading h2{font-size:20px}.explore-grid{gap:19px 12px}}
 @media(prefers-reduced-motion:reduce){.btn,.icon-btn,.template-cover{transition:none}}
 
+
+/* V4.14: larger square photos, names outside the image, flexible rows. */
+:root{--photo-size:112px}
+.tile.photo-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-width:0;width:var(--photo-size);max-width:100%;height:auto;aspect-ratio:auto;overflow:visible;background:transparent;padding:0;border:0;box-shadow:none}
+.tile.photo-tile img{width:100%;height:auto;aspect-ratio:1;flex:none;object-fit:cover;object-position:center;display:block}
+.photo-caption{display:block;width:100%;padding:0 2px;color:var(--ink);font-size:14px;font-weight:700;line-height:1.35;white-space:normal;overflow-wrap:anywhere;text-align:center;pointer-events:none}
+.zone .photo-caption,.tile.photo-tile.ghost .photo-caption{color:#fff}
+.tile.photo-tile.ghost .photo-caption{background:#191919;border-radius:4px;padding:3px}
+.draw-area{--photo-size:160px}
+.draw-area .photo-caption{font-size:16px;line-height:1.4}
+@media(max-width:700px){
+ :root{--photo-size:clamp(82px,23vw,100px)}
+ .draw-area{--photo-size:clamp(118px,36vw,156px)}
+ .photo-caption{font-size:13px}
+ .draw-area .photo-caption{font-size:15px}
+}
 </style></head>
 <body>
 <header id="header" class="header"></header><main id="app" class="main"></main><nav id="bottomNav" class="bottom-nav" aria-label="主要導覽"></nav>
 <section id="tray" class="tray" hidden></section><div id="quick" class="quick" hidden></div><div id="toast" class="toast" role="status" hidden></div>
 <dialog id="modal" class="dialog"></dialog>
-<script src="topics.js?v=4.7"></script><script src="photos-dimsum.js?v=4.5"></script><script src="photos-hotpot.js?v=4.5"></script><script src="photos-cats.js?v=4.5"></script><script src="photos-dogs.js?v=4.5"></script><script src="photos-47-cats-0.js?v=4.7"></script><script src="photos-47-cats-1.js?v=4.7"></script><script src="photos-47-dimsum-0.js?v=4.7"></script><script src="photos-47-dimsum-1.js?v=4.7"></script><script src="photos-47-dogs-0.js?v=4.7"></script><script src="photos-47-dogs-1.js?v=4.7"></script><script src="photos-47-dogs-2.js?v=4.7"></script><script src="photos-47-hotpot-0.js?v=4.7"></script><script src="photos-47-hotpot-1.js?v=4.7"></script><script src="app.js?v=4.13"></script>
+<script src="topics.js?v=4.14"></script><script src="photos-dimsum.js?v=4.5"></script><script src="photos-hotpot.js?v=4.5"></script><script src="photos-cats.js?v=4.5"></script><script src="photos-dogs.js?v=4.5"></script><script src="photos-47-cats-0.js?v=4.7"></script><script src="photos-47-cats-1.js?v=4.7"></script><script src="photos-47-dimsum-0.js?v=4.7"></script><script src="photos-47-dimsum-1.js?v=4.7"></script><script src="photos-47-dogs-0.js?v=4.7"></script><script src="photos-47-dogs-1.js?v=4.7"></script><script src="photos-47-dogs-2.js?v=4.7"></script><script src="photos-47-hotpot-0.js?v=4.7"></script><script src="photos-47-hotpot-1.js?v=4.7"></script><script src="app.js?v=4.14"></script>
 </body></html>

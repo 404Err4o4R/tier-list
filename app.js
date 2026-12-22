@@ -55,7 +55,7 @@ function blankBox(b){let c=clone(b);c.items.forEach(i=>i.zone='pool');c.drawId=n
 function storeTemplate(b){let copy=blankBox(b),previous=data.boxes.slice();copy.modified=Date.now();let i=data.boxes.findIndex(x=>x.id===copy.id);if(i>=0)data.boxes[i]=copy;else data.boxes.push(copy);if(!save()){data.boxes=previous;return false}return true}
 
 function snapshot(){if(box){undo.push(clone(box));if(undo.length>40)undo.shift()}}
-function nav(where){if(where==='create')createDraft={title:'',description:'',category:'',items:'',palette:'pastel',levels:baseLevels(),random:false,editing:null};page=where;selected=null;lastTap=null;render();window.scrollTo(0,0)}
+function nav(where){if(/^#(?:play|game|tier)=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);if(where==='create')createDraft={title:'',description:'',category:'',items:'',palette:'pastel',levels:baseLevels(),random:false,editing:null};page=where;selected=null;lastTap=null;render();window.scrollTo(0,0)}
 function openBox(b){box=blankBox(b);page='rank';selected=null;undo=[];lastTap=null;previousReveal=null;render();window.scrollTo(0,0)}
 function navButtons(bottom=false){let entries=[['explore','探索','⌂'],['create','建立','＋'],['mine','我的','▣']];return entries.map(([id,name,icon])=>btn(bottom?h('span',{class:'nav-content'},h('span',{class:'nav-symbol','aria-hidden':'true'},icon),h('span',{class:'nav-label'},name)):name,()=>nav(id),page===id?'active':'',{'aria-current':page===id?'page':null}))}
 function icon(kind){let paths=kind==='lang'?'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>':'<path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>';let e=h('span',{class:'ui-icon','aria-hidden':'true'});e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>';return e}
@@ -68,12 +68,14 @@ function templateCover(t){return h('div',{class:'template-cover emoji-cover',dat
 
 function rankedCount(b){return b.items.filter(i=>i.zone!=='pool').length}
 function choosePrimary(list){return [...list].sort((a,b)=>Number(rankedCount(b)>0)-Number(rankedCount(a)>0)||b.modified-a.modified)[0]}
-function openTemplate(t){openBox(makeBox(t.title,t.items,{templateId:t.id,category:t.category||'飲食'}))}
+function presetPublished(id){return PUBLISHED_PRESETS.has(id)}
+function presetBox(t){return makeBox(t.title,t.items,{templateId:t.id,category:t.category||'飲食'})}
+function openTemplate(t){if(!presetPublished(t.id)){toast('此主題暫未上架');return}openBox(presetBox(t))}
 
 function renderExplore(app){
   const results=h('div',{class:'cards explore-grid'});
   const input=h('input',{class:'search',placeholder:'搜尋排行榜','aria-label':'搜尋排行榜',value:search,oninput:e=>{search=e.target.value;list()}});
-  function list(){results.replaceChildren();let presets=PRESETS.filter(t=>(t.title+' '+alias(t.title)+' '+(t.category||'')).toLowerCase().includes(search.trim().toLowerCase()));
+  function list(){results.replaceChildren();let presets=PRESETS.filter(t=>presetPublished(t.id)&&(t.title+' '+alias(t.title)+' '+(t.category||'')).toLowerCase().includes(search.trim().toLowerCase()));
     for(let t of presets){let card=btn(h('div',{class:'template-content'},templateCover(t),h('div',{class:'card-title'},h('div',{},h('h3',{},alias(t.title)),caption((t.category||'飲食')+' · '+t.items.length+' 個項目')))),()=>openTemplate(t),'template-card');results.append(card)}
     if(!presets.length)results.append(h('div',{class:'empty'},'沒有符合的排行榜'));
   }
@@ -89,7 +91,7 @@ function emptySignature(b){return JSON.stringify([b.title,b.category||'',b.descr
 function blankDuplicates(list){let seen=new Set(),ids=[];for(let b of [...list].sort((a,b)=>b.modified-a.modified)){if(rankedCount(b))continue;let sig=emptySignature(b);if(seen.has(sig))ids.push(b.id);else seen.add(sig)}return ids}
 function resetPersonal(b){if(confirm('將「'+b.title+'」的所有項目移回待排名區？')){b.items.forEach(i=>i.zone='pool');b.drawId=null;b.modified=Date.now();save();render()}}
 function boxActions(b){return h('div',{class:'box-actions'},btn('編輯',()=>editBox(b),'btn small'),btn('複製',()=>copyBox(b),'btn small'),btn('分享',()=>{box=b;shareDialog()},'btn small'),btn('刪除',()=>deleteBox(b),'btn small danger'))}
-function renderMine(app){app.append(h('div',{class:'section-head'},h('h2',{},'我的排行榜'),btn('＋ 建立',()=>nav('create'),'btn primary')));let cards=h('div',{class:'cards'});if(!data.boxes.length){cards.append(h('div',{class:'empty'},'尚未建立排行榜。',h('div',{style:{marginTop:'12px'}},btn('探索模板',()=>nav('explore')))))}else{let groups=new Map();for(let b of data.boxes){let k=groupKey(b);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(b)}
+function renderMine(app){const visibleBoxes=data.boxes.filter(b=>!b.templateId||presetPublished(b.templateId));app.append(h('div',{class:'section-head'},h('h2',{},'我的排行榜'),btn('＋ 建立',()=>nav('create'),'btn primary')));let cards=h('div',{class:'cards'});if(!visibleBoxes.length){cards.append(h('div',{class:'empty'},'尚未建立排行榜。',h('div',{style:{marginTop:'12px'}},btn('探索模板',()=>nav('explore')))))}else{let groups=new Map();for(let b of visibleBoxes){let k=groupKey(b);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(b)}
 for(let [key,list] of [...groups.entries()].sort((a,b)=>Math.max(...b[1].map(x=>x.modified))-Math.max(...a[1].map(x=>x.modified)))){let b=choosePrimary(list),done=rankedCount(b);let article=h('article',{class:'box-card'},h('div',{class:'card-title'},h('div',{},h('h3',{},boxLabel(b)),caption((b.category?b.category+' · ':'')+b.items.length+' 個項目'+(list.length>1?' · '+list.length+' 個版本':''))),btn('開始',()=>openBox(b),'btn primary small')),boxActions(b));
 if(list.length>1){let expanded=expandedGroups.has(key);article.append(btn(expanded?'收起其他版本':'查看其他 '+(list.length-1)+' 個版本',()=>{if(expanded)expandedGroups.delete(key);else expandedGroups.add(key);render()},'btn versions-toggle'));if(expanded){let other=h('div',{class:'versions'});for(let alt of list.filter(x=>x.id!==b.id).sort((a,b)=>b.modified-a.modified)){other.append(h('div',{class:'version-row'},h('strong',{},boxLabel(alt)),caption(alt.items.length+' 個項目'),h('div',{class:'box-actions'},btn('開始',()=>openBox(alt),'btn primary small'),btn('編輯',()=>editBox(alt),'btn small'),btn('刪除',()=>deleteBox(alt),'btn small danger'))))}let dup=blankDuplicates(list);if(dup.length)other.append(btn('清理 '+dup.length+' 個相同的空白副本',()=>{if(confirm('只刪除 '+dup.length+' 個完全相同且從未排名的空白副本，保留其他所有版本？')){data.boxes=data.boxes.filter(x=>!dup.includes(x.id));save();render()}},'btn small danger'));article.append(other)}}cards.append(article)}}
 app.append(cards)}
@@ -116,7 +118,7 @@ function units(name){let n=0;for(let ch of Array.from(name))n+=/[\u0000-\u007f]/
 function tileWidth(name){let n=units(name);return n>12?3:n>6?2:1}
 function balancedTileLines(name){let chars=textUnits(name);if(chars.length<4||chars.length>6||!chars.every(ch=>/^\p{Script=Han}$/u.test(ch)))return null;let first=Math.ceil(chars.length/2);return [chars.slice(0,first).join(''),chars.slice(first).join('')]}
 function tileText(name){let lines=balancedTileLines(name),short=!lines&&textUnits(name).length<=3;return h('span',{class:'tile-text'+(lines?' balanced':short?' short':''),text:lines?lines.join('\n'):name})}
-function tileVisual(item,interactive=false){let photo=photoFor(item),name=itemLabel(item),span=photo?1:tileWidth(name);let node=h(interactive?'button':'span',{type:interactive?'button':null,class:'tile'+(photo?' photo-tile':span===2?' wide':span===3?' extra':'')+(interactive&&selected===item.id?' selected':''),dataset:interactive?{item:item.id}:null,title:photo?null:name,'aria-label':name+(interactive?'，點擊編輯或拖曳排名':'')});node.style.setProperty('--tile-color',item.color);if(photo){let img=h('img',{crossorigin:'anonymous',src:photo.src,alt:name,draggable:'false',onerror:e=>{e.target.remove();node.classList.remove('photo-tile');node.append(tileText(name))}});node.append(img)}else node.append(tileText(name));return node}
+function tileVisual(item,interactive=false){let photo=photoFor(item),name=itemLabel(item),span=photo?1:tileWidth(name);let node=h(interactive?'button':'span',{type:interactive?'button':null,class:'tile'+(photo?' photo-tile':span===2?' wide':span===3?' extra':'')+(interactive&&selected===item.id?' selected':''),dataset:interactive?{item:item.id}:null,title:photo?null:name,'aria-label':name+(interactive?'，點擊編輯或拖曳排名':'')});node.style.setProperty('--tile-color',item.color);if(photo){let img=h('img',{crossorigin:'anonymous',src:photo.src,alt:name,draggable:'false',onerror:e=>{e.target.remove();node.classList.remove('photo-tile');node.querySelector('.photo-caption')?.remove();node.append(tileText(name))}});node.append(img,h('span',{class:'photo-caption'},name))}else node.append(tileText(name));return node}
 function tileNode(item){let node=tileVisual(item,true);
 node.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return;e.preventDefault();if(drag)return;unlockAudio();drag={id:item.id,el:node,x:e.clientX,y:e.clientY,originX:e.clientX,originY:e.clientY,active:false,lastZone:item.zone,pointer:e.pointerId};node.setPointerCapture(e.pointerId)});
 node.addEventListener('touchstart',e=>{if(e.touches.length!==1||touch||drag)return;let t=e.changedTouches[0];unlockAudio();touch={id:item.id,el:node,x:t.clientX,y:t.clientY,identifier:t.identifier,held:false,lastZone:item.zone,timer:setTimeout(()=>startTouchDrag(),85)}},{passive:true});
@@ -137,7 +139,7 @@ function shufflePool(){snapshot();let p=box.items.filter(i=>i.zone==='pool');shu
 function resetRanking(){if(!rankedCount(box)||!confirm(ui('確定重置排名？所有方塊會回到待排名區。')))return;box=blankBox(box);undo=[];previousReveal=null;selected=null;lastTap=null;sfx('undo');render()}
 function doUndo(){if(!undo.length)return;let old=undo.pop();Object.assign(box,old);selected=null;touchBox();sfx('undo');render()}
 function startTouchDrag(x,y){if(!touch||touch.held)return;clearTimeout(touch.timer);touch.held=true;drag={id:touch.id,el:touch.el,x:x??touch.x,y:y??touch.y,originX:touch.x,originY:touch.y,lastZone:touch.lastZone,active:false};activateDrag()}
-function activateDrag(){if(!drag||drag.active)return;drag.active=true;sfx('pickup');drag.ghost=drag.el.cloneNode(true);drag.ghost.classList.remove('reveal');drag.ghost.classList.add('ghost');drag.el.classList.add('dragging');document.body.append(drag.ghost);lastTap=null;document.body.classList.add('no-scroll');dragTick();drag.ghost.style.left=drag.x+'px';drag.ghost.style.top=drag.y+'px'}
+function activateDrag(){if(!drag||drag.active)return;drag.active=true;sfx('pickup');drag.ghost=drag.el.cloneNode(true);if(drag.el.classList.contains('photo-tile'))drag.ghost.style.setProperty('--photo-size',getComputedStyle(drag.el).width);drag.ghost.classList.remove('reveal');drag.ghost.classList.add('ghost');drag.el.classList.add('dragging');document.body.append(drag.ghost);lastTap=null;document.body.classList.add('no-scroll');dragTick();drag.ghost.style.left=drag.x+'px';drag.ghost.style.top=drag.y+'px'}
 function targetAt(x,y){let e=document.elementFromPoint(x,y);return {zone:e?.closest('[data-zone]')||e?.closest('.tier')?.querySelector('.zone'),item:e?.closest('[data-item]')}}
 function dragTick(){if(!drag?.active)return;let d=drag;d.ghost.style.left=d.x+'px';d.ghost.style.top=d.y+'px';let {zone}=targetAt(d.x,d.y);document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));if(zone)zone.classList.add('over');let z=zone?.dataset.zone||null;if(z!==d.lastZone){d.lastZone=z;if(z&&z!=='pool')sfx('hover')}const bottom=window.visualViewport?.height||innerHeight;if(d.y<65)window.scrollBy(0,-9);else if(d.y>bottom-65&&d.y<=bottom)window.scrollBy(0,9);if(zone?.id==='trayList'){let r=zone.getBoundingClientRect();if(d.x<r.left+35)zone.scrollLeft-=10;else if(d.x>r.right-35)zone.scrollLeft+=10}frame=requestAnimationFrame(dragTick)}
 function finishDrag(x,y,cancel=false){if(!drag)return;let d=drag;drag=null;cancelAnimationFrame(frame);d.ghost?.remove();d.el.classList.remove('dragging');document.body.classList.remove('no-scroll');document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));if(d.active&&!cancel){let t=targetAt(x,y);if(Math.hypot(x-d.originX,y-d.originY)<5&&t.zone?.dataset.zone===d.lastZone)return;if(t.zone){let before=t.item?.dataset.item;if(before===d.id)before=null;moveItem(d.id,t.zone.dataset.zone,before,true)}else sfx('undo')}else if(!d.active&&!cancel)pick(d.id,false)}
@@ -169,13 +171,55 @@ document.addEventListener('pointerdown',unlockAudio,{passive:true,capture:true})
 // Exported links use a URL fragment, so the static host receives no template payload.
 function encode(obj){let bytes=new TextEncoder().encode(JSON.stringify(obj)),bin='';for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function decode(s){let bin=atob(s.replace(/-/g,'+').replace(/_/g,'/'));let bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))}
-function sharePayload(b,withRank){return {v:1,type:withRank?'result':'template',templateId:b.templateId,title:b.title,category:b.category||'',description:b.description||'',palette:b.palette,levels:b.levels.map(l=>({name:l.name,color:l.color})),items:b.items.map(i=>({name:i.name,presetName:i.presetName,photoId:i.photoId,color:i.color,rank:withRank?b.levels.findIndex(l=>l.id===i.zone):-1}))}}
-function makeShareUrl(b,rank){let s=encode(sharePayload(b,rank));let url=location.origin+location.pathname+'?v=4.12#tier='+s;if(url.length>MAX_SHARE)throw new Error('連結過長');return url}
+function sharePayload(b){return {v:1,type:'template',templateId:b.templateId,title:b.title,category:b.category||'',description:b.description||'',palette:b.palette,levels:b.levels.map(l=>({name:l.name,color:l.color})),items:b.items.map(i=>({name:i.name,presetName:i.presetName,photoId:i.photoId,color:i.color}))}}
+function toBase64Url(bytes){let bin='';for(const byte of bytes)bin+=String.fromCharCode(byte);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function fromBase64Url(s){return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))}
+async function packShare(raw){
+  const bytes=new TextEncoder().encode(JSON.stringify(raw));
+  let plain='j'+toBase64Url(bytes);
+  if(typeof CompressionStream!=='function')return plain;
+  try{let stream=new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));let compressed='z'+toBase64Url(new Uint8Array(await new Response(stream).arrayBuffer()));return compressed.length<plain.length?compressed:plain}catch{return plain}
+}
+async function unpackShare(s){
+  if(s[0]==='j')return JSON.parse(new TextDecoder().decode(fromBase64Url(s.slice(1))));
+  if(s[0]!=='z'||typeof DecompressionStream!=='function')throw Error('Unsupported link');
+  const reader=new Blob([fromBase64Url(s.slice(1))]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+  let parts=[],total=0;try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>150000){await reader.cancel();throw Error('Link too large')}parts.push(value)}}finally{reader.releaseLock()}
+  return JSON.parse(await new Blob(parts).text());
+}
+async function makeShareUrl(b){
+  const base=location.origin+location.pathname;
+  const preset=PRESETS.find(t=>t.id===b.templateId&&presetPublished(t.id));
+  if(preset&&emptySignature(b)===emptySignature(presetBox(preset)))return base+'#play='+encodeURIComponent(preset.id);
+  const url=base+'#game='+await packShare(sharePayload(b));if(url.length>MAX_SHARE)throw Error('Link too long');return url
+}
 function shareDialog(){let b=box;const option=(icon,title,desc,fn)=>btn(h('span',{class:'share-option-content'},h('span',{class:'share-option-icon','aria-hidden':'true'},icon),h('span',{class:'share-option-copy'},h('strong',{},title),h('small',{},desc))),fn,'share-option');
-let ui=h('div',{},option('↗','分享網址','複製網址或傳給朋友。',()=>shareLink(b,rankedCount(b)>0)),option('▧','匯出圖片','下載目前排版的 PNG。',()=>{closeModal();exportPNG(b)}));modal('分享「'+b.title+'」',ui)}
-function shareLink(b,rank){let url;try{url=makeShareUrl(b,rank)}catch{toast('排行榜太大，分享連結過長。請縮短項目或匯出圖片。');return}const input=h('input',{type:'text',readonly:'readonly',value:url,'aria-label':'分享連結'});let content=h('div',{},caption(rank?'朋友可以查看你的排名，並另存空白模板。':'朋友將使用空白模板，不包含你的排名。'),field('分享網址',input),h('div',{class:'actions'},btn('複製連結',async()=>{try{await navigator.clipboard.writeText(url);toast('已複製連結')}catch{input.select();toast('請長按或選取連結複製')}},'btn primary'),navigator.share?btn('分享',async()=>{try{await navigator.share({title:'Tier Box · '+b.title,url})}catch{}}):null,btn('返回',shareDialog)));modal('分享網址',content)}
+let ui=h('div',{},option('↗','分享網址','複製網址或傳給朋友。',()=>shareLink(b)),option('▧','匯出圖片','下載目前排版的 PNG。',()=>{closeModal();exportPNG(b)}));modal('分享「'+b.title+'」',ui)}
+async function shareLink(b){let url;try{url=await makeShareUrl(b)}catch{toast('排行榜太大，分享連結過長。請縮短項目或匯出圖片。');return}const input=h('input',{type:'text',readonly:'readonly',value:url,'aria-label':'分享連結'});let content=h('div',{},caption('朋友開啟網址後可直接開始排名，不會看到你的結果。'),field('分享網址',input),h('div',{class:'actions'},btn('複製連結',async()=>{try{await navigator.clipboard.writeText(url);toast('已複製連結')}catch{input.select();toast('請長按或選取連結複製')}},'btn primary'),navigator.share?btn('分享',async()=>{try{await navigator.share({title:'Tier Box · '+b.title,url})}catch{}}):null,btn('返回',shareDialog)));modal('分享網址',content)}
 function validatePayload(raw){if(!raw||raw.v!==1||!['result','template'].includes(raw.type)||!Array.isArray(raw.levels)||raw.levels.length<1||raw.levels.length>12||!Array.isArray(raw.items)||raw.items.length>LIMIT)throw new Error('Invalid template');let title=clean(raw.title,40);if(!title)throw new Error('Invalid title');let levels=raw.levels.map((l,i)=>({id:uid(),name:clean(l.name,16)||'級別',color:validColor(l.color,BASE_COLORS[i%7])}));let b=makeBox(title,[],{templateId:PRESETS.some(t=>t.id===raw.templateId)?raw.templateId:null,levels,category:clean(raw.category,24),description:clean(raw.description,120),palette:Object.hasOwn(PALETTES,raw.palette)?raw.palette:'pastel'});b.items=raw.items.map((i,k)=>{let name=clean(i.name,60);if(!name)throw new Error('Invalid item');return{id:uid(),name,presetName:i.presetName===name?name:undefined,photoId:Object.hasOwn(PHOTO_ASSETS,i.photoId)?i.photoId:undefined,color:validColor(i.color,itemColor(name,k,b.palette)),zone:raw.type==='result'&&Number.isInteger(i.rank)&&levels[i.rank]?levels[i.rank].id:'pool'}});return b}
-function previewShared(){let hash=location.hash;if(!hash.startsWith('#tier='))return;try{if(hash.length>MAX_SHARE)throw new Error('Link too long');let raw=decode(hash.slice(6)),b=validatePayload(raw);let list=h('div',{class:'board',style:{marginTop:'10px'}});for(let l of b.levels){list.append(h('div',{class:'tier'},h('div',{class:'tier-label',style:{background:l.color,display:'grid',placeItems:'center'}},l.name),h('div',{class:'zone'},b.items.filter(i=>i.zone===l.id).map(i=>tileVisual(i)))))}let pending=b.items.filter(i=>i.zone==='pool');let p=h('div',{class:'tray-list'},pending.map(i=>tileVisual(i)));modal(raw.type==='result'?'朋友的排名：'+b.title:'排行榜模板：'+b.title,h('div',{},caption(b.items.length+' 個項目 · '+b.levels.length+' 個級別。每次開始都會從空白排名開始。'),list,p,h('div',{class:'actions'},btn('取消',()=>{closeModal();history.replaceState(null,'',location.pathname+location.search)}),btn('儲存空白模板',()=>{let identical=data.boxes.find(x=>emptySignature(x)===emptySignature(b));if(!identical&&!storeTemplate(b))return;history.replaceState(null,'',location.pathname+location.search);closeModal();openBox(identical||b)},'btn primary'))))}catch{toast('此分享連結無法讀取或資料過長');history.replaceState(null,'',location.pathname+location.search)}}
+let sharedOpenToken=0;
+async function previewShared(){
+  const token=++sharedOpenToken,hash=location.hash;
+  if(!/^#(?:play|game|tier)=/.test(hash)){if(!$('#app').childElementCount)render();return}
+  try{
+    if(hash.length>MAX_SHARE)throw Error('Link too long');
+    let b;
+    if(hash.startsWith('#play=')){
+      const id=decodeURIComponent(hash.slice(6)),preset=PRESETS.find(t=>t.id===id);
+      if(!preset||!presetPublished(id))throw Error('Unavailable theme');
+      b=presetBox(preset);
+    }else{
+      const raw=hash.startsWith('#game=')?await unpackShare(hash.slice(6)):decode(hash.slice(6));
+      b=validatePayload(raw);
+      if(b.templateId&&!presetPublished(b.templateId))throw Error('Unavailable theme');
+    }
+    if(token!==sharedOpenToken||hash!==location.hash)return;
+    closeModal();openBox(b);
+  }catch{
+    if(token!==sharedOpenToken||hash!==location.hash)return;
+    history.replaceState(null,'',location.pathname+location.search);page='explore';render();toast('此分享連結無法讀取，或主題暫未上架');
+  }
+}
 // Responsive export: measure a duplicate using exactly the same responsive board CSS.
 function createExportBoard(b){
   let stage=h('div',{class:'rank-main export-stage','aria-hidden':'true',style:{position:'fixed',left:'-10000px',top:'0',width:document.documentElement.clientWidth+'px',visibility:'hidden',pointerEvents:'none',margin:'0',paddingBottom:'0'}});
@@ -285,8 +329,9 @@ async function exportPNG(b){
       for(let tile of row.querySelectorAll('.tile')){
         let tr=exportBounds(tile,rect),ts=getComputedStyle(tile),img=tile.querySelector('img');
         if(img&&img.complete&&img.naturalWidth&&img.naturalHeight){
-          let scale=Math.max(tr.w/img.naturalWidth,tr.h/img.naturalHeight),sw=tr.w/scale,sh=tr.h/scale;
-          c.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,tr.x,tr.y,tr.w,tr.h);
+          let ir=exportBounds(img,rect),scale=Math.max(ir.w/img.naturalWidth,ir.h/img.naturalHeight),sw=ir.w/scale,sh=ir.h/scale;
+          c.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,ir.x,ir.y,ir.w,ir.h);
+          const label=tile.querySelector('.photo-caption');if(label)paintDOMText(c,label,rect);
         }else{
           let fill=ts.backgroundColor==='rgba(0, 0, 0, 0)'?(tile.style.getPropertyValue('--tile-color')||'#D3D8E5'):ts.backgroundColor;
           drawBox(c,tr,fill,ts.borderTopColor,parseFloat(ts.borderTopLeftRadius),parseFloat(ts.borderTopWidth));
@@ -301,4 +346,4 @@ async function exportPNG(b){
     let url=URL.createObjectURL(blob),link=h('a',{href:url,download:'Tier Box - '+b.title+'.png'});document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);sfx('drop');toast('圖片已製作');
   }catch(e){toast('圖片匯出失敗，請重試')}finally{stage?.remove()}
 }
-document.documentElement.lang=data.language==='yue'?'yue-Hant':'zh-Hant';render();previewShared();window.addEventListener('hashchange',previewShared);
+document.documentElement.lang=data.language==='yue'?'yue-Hant':'zh-Hant';previewShared();window.addEventListener('hashchange',previewShared);

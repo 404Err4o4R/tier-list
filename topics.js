@@ -211,3 +211,6 @@ const PRESETS = [
     }
   }
 ];
+
+// Public release list. Add preset IDs here when their images are approved.
+const PUBLISHED_PRESETS = new Set(['tangyuan']);
