@@ -3,6 +3,7 @@ const PHOTO_ASSETS = Object.create(null);
 const PRESETS = [
   {
     "id": "tangyuan",
+    "emoji": "🥣",
     "title": "湯圓",
     "category": "飲食",
     "items": [
@@ -29,6 +30,7 @@ const PRESETS = [
   },
   {
     "id": "dimsum",
+    "emoji": "🥟",
     "title": "茶樓點心",
     "category": "飲食",
     "items": [
@@ -50,6 +52,7 @@ const PRESETS = [
   },
   {
     "id": "hotpot",
+    "emoji": "🍲",
     "title": "火鍋配料",
     "category": "飲食",
     "items": [
@@ -77,7 +80,8 @@ const PRESETS = [
   },
   {
     "id": "cats",
-    "title": "貓的品種",
+    "emoji": "🐱",
+    "title": "貓",
     "category": "動物",
     "items": [
       "英國短毛貓",
@@ -106,7 +110,8 @@ const PRESETS = [
   },
   {
     "id": "dogs",
-    "title": "狗的品種",
+    "emoji": "🐶",
+    "title": "狗",
     "category": "動物",
     "items": [
       "黃金獵犬",
