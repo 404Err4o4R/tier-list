@@ -395,10 +395,27 @@ details,.volume-panel{border-color:#d9dfea}
  .hang-board .tier-label{font-size:15px;padding:5px 3px}
 }
 @media(max-width:360px){.hang-board .tier{grid-template-columns:70px minmax(0,1fr)}.hang-board .tier-label{font-size:14px}}
+
+/* V4.16: stronger topic title, prominent share action directly above the board. */
+.rank-panel .rank-title-row{align-items:center;gap:9px 14px}
+.rank-panel .rank-title-row h2{font-size:clamp(29px,4vw,38px);font-weight:850;line-height:1.25;letter-spacing:-.02em;flex:1 1 auto;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.rank-title-row .rank-tools{flex:0 1 auto}
+.rank-mode-row{justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.rank-mode-row .rank-share{min-width:118px;min-height:46px;font-size:17px;padding:10px 22px;flex:none}
+@media(max-width:700px){
+ .rank-panel .rank-title-row h2{font-size:28px;line-height:1.25}
+ .rank-title-row .rank-tools .muted{font-size:12px}
+ .rank-mode-row{gap:8px;margin-bottom:12px}
+ .rank-mode-row .rank-share{min-width:88px;min-height:43px;font-size:16px;padding:8px 16px}
+}
+@media(max-width:360px){
+ .rank-mode-row .mode-choice{padding-inline:10px}
+ .rank-mode-row .rank-share{min-width:74px;padding-inline:12px}
+}
 </style></head>
 <body>
 <header id="header" class="header"></header><main id="app" class="main"></main><nav id="bottomNav" class="bottom-nav" aria-label="主要導覽"></nav>
 <section id="tray" class="tray" hidden></section><div id="quick" class="quick" hidden></div><div id="toast" class="toast" role="status" hidden></div>
 <dialog id="modal" class="dialog"></dialog>
-<script src="topics.js?v=4.14"></script><script src="photos-dimsum.js?v=4.5"></script><script src="photos-hotpot.js?v=4.5"></script><script src="photos-cats.js?v=4.5"></script><script src="photos-dogs.js?v=4.5"></script><script src="photos-47-cats-0.js?v=4.7"></script><script src="photos-47-cats-1.js?v=4.7"></script><script src="photos-47-dimsum-0.js?v=4.7"></script><script src="photos-47-dimsum-1.js?v=4.7"></script><script src="photos-47-dogs-0.js?v=4.7"></script><script src="photos-47-dogs-1.js?v=4.7"></script><script src="photos-47-dogs-2.js?v=4.7"></script><script src="photos-47-hotpot-0.js?v=4.7"></script><script src="photos-47-hotpot-1.js?v=4.7"></script><script src="app.js?v=4.15"></script>
+<script src="topics.js?v=4.16"></script><script src="photos-dimsum.js?v=4.5"></script><script src="photos-hotpot.js?v=4.5"></script><script src="photos-cats.js?v=4.5"></script><script src="photos-dogs.js?v=4.5"></script><script src="photos-47-cats-0.js?v=4.7"></script><script src="photos-47-cats-1.js?v=4.7"></script><script src="photos-47-dimsum-0.js?v=4.7"></script><script src="photos-47-dimsum-1.js?v=4.7"></script><script src="photos-47-dogs-0.js?v=4.7"></script><script src="photos-47-dogs-1.js?v=4.7"></script><script src="photos-47-dogs-2.js?v=4.7"></script><script src="photos-47-hotpot-0.js?v=4.7"></script><script src="photos-47-hotpot-1.js?v=4.7"></script><script src="app.js?v=4.16"></script>
 </body></html>
