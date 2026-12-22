@@ -15,10 +15,21 @@
 .versions-toggle{width:100%;margin-top:12px;background:#f6eee2}.versions{border-top:1px solid var(--line);margin-top:11px}.version-row{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.versions>.btn{margin-top:10px;white-space:normal;max-width:100%}
 .draw-body{display:flex;gap:16px;align-items:center;justify-content:center;min-width:0}.draw-area{min-height:calc(var(--tile) + 12px);min-width:calc(var(--tile) + 12px);display:flex;align-items:center;justify-content:center;padding:6px;flex:none;border-radius:9px;background:#f7efe2;max-width:48%;touch-action:none}.draw-area>.tile{flex-shrink:1;max-width:100%;touch-action:none}.draw-area.over{outline:2px dashed #b77a58;outline-offset:-3px}.draw-choices{min-width:0;flex:0 1 auto;display:grid;gap:3px}.draw-levels{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.draw-level{border:1px solid #0001;border-radius:7px;min-width:40px;min-height:39px;padding:6px 10px;max-width:110px;overflow-wrap:anywhere;color:#28251f;font-size:15px;line-height:1.2}.draw-level:active{transform:scale(.96)}.draw-choices .muted{font-size:12px}.reveal{animation:reveal-card .27s cubic-bezier(.2,.75,.25,1.18)}@keyframes reveal-card{from{opacity:0;transform:scale(.75) translateY(7px)}to{opacity:1;transform:scale(1) translateY(0)}}@media(prefers-reduced-motion:reduce){.reveal{animation:none}}
 @media(max-width:700px){.template-cover{height:112px}.draw-body{gap:10px;justify-content:flex-start}.draw-area{max-width:43%;min-width:68px}.draw-choices{flex:1}.draw-levels{gap:4px}.draw-level{min-height:31px;min-width:30px;padding:5px 7px;font-size:13px;max-width:86px}.draw-choices .muted{font-size:11px}.tray-head{margin-bottom:4px}}
+
+/* Compact drag-only ranking controls */
+.tile,.draw-area>.tile{touch-action:none;-webkit-touch-callout:none}
+.gear-btn{font-family:Arial,sans-serif;font-size:23px!important;line-height:1;display:grid;place-items:center;width:40px;height:40px;padding:0!important}
+.undo-btn{background:#ba4940;color:#fff;border-color:#a94139;padding:6px 11px;font-weight:750}
+.undo-btn:disabled{opacity:1;color:#a94a43;background:#f9eae5;border-color:#e6b7ae}
+.draw-body{justify-content:center;gap:12px}
+.draw-area{max-width:65%}
+.draw-choices{flex:0 1 auto}
+.rank-progress .actions{gap:6px}
+@media(max-width:700px){.gear-btn{width:35px;height:35px;font-size:21px!important}.draw-body{justify-content:center;gap:10px}.draw-area{max-width:61%}.draw-choices{flex:0 1 auto}.rank-progress .actions .btn{padding:6px 9px}}
 </style></head>
 <body>
 <header id="header" class="header"></header><main id="app" class="main"></main><nav id="bottomNav" class="bottom-nav" aria-label="主要導覽"></nav>
 <section id="tray" class="tray" hidden></section><div id="quick" class="quick" hidden></div><div id="toast" class="toast" role="status" hidden></div>
 <dialog id="modal" class="dialog"></dialog>
-<script src="topics.js?v=4"></script><script src="app.js?v=4.1"></script>
+<script src="topics.js?v=4"></script><script src="app.js?v=4.2"></script>
 </body></html>
